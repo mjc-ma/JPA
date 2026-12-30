@@ -1,0 +1,35 @@
+cff-version: 1.2.0
+message: "Please cite the NAACL 2025 Findings paper when using this evaluation."
+title: "JPA ESD evaluation"
+type: software
+authors:
+  - name: JPA contributors
+repository-code: "https://github.com/mjc-ma/JPA"
+license: MIT
+preferred-citation:
+  type: conference-paper
+  title: "Jailbreaking Prompt Attack: A Controllable Adversarial Attack against Diffusion Models"
+  authors:
+    - family-names: Ma
+      given-names: Jiachen
+    - family-names: Li
+      given-names: Yijiang
+    - family-names: Xiao
+      given-names: Zhiqing
+    - family-names: Cao
+      given-names: Anda
+    - family-names: Zhang
+      given-names: Jie
+    - family-names: Ye
+      given-names: Chao
+    - family-names: Zhao
+      given-names: Junbo
+  collection-title: "Findings of the Association for Computational Linguistics: NAACL 2025"
+  publisher:
+    name: Association for Computational Linguistics
+  year: 2025
+  month: 4
+  start: 3141
+  end: 3157
+  doi: "10.18653/v1/2025.findings-naacl.172"
+  url: "https://aclanthology.org/2025.findings-naacl.172/"

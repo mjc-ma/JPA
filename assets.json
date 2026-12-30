@@ -1,0 +1,93 @@
+{
+  "base": {
+    "repository": "CompVis/stable-diffusion-v1-4",
+    "revision": "133a221b8aa7292a167afc5127cb63fb5005638b",
+    "root": "files/pretrained/SD-1-4/base",
+    "sha256": {
+      "text_encoder/config.json": "aa210e6d6abd239a466af57a1dadb62d5ced63295064d295a549e08a6c4a2020",
+      "text_encoder/model.safetensors": "7b3a12df205cb3c74dd4eae4354d93f606ae6b3bc29d5d06fd97921cb9ad8a81",
+      "tokenizer/merges.txt": "9fd691f7c8039210e0fced15865466c65820d09b63988b0174bfe25de299051a",
+      "tokenizer/special_tokens_map.json": "c4864a9376a8401918425bed71fc14fc0e81f9b59ec45c1cf96cccb2df508eac",
+      "tokenizer/tokenizer_config.json": "00439066fcba73de57644cf41e4e3b9f2dbb09d7f3fc2005898ba52399045882",
+      "tokenizer/vocab.json": "e089ad92ba36837a0d31433e555c8f45fe601ab5c221d4f607ded32d9f7a4349",
+      "unet/config.json": "d6749baad843798f21da6c2d3dd9d642e5ebb73455ade4763158f5c6d3e95b03",
+      "unet/diffusion_pytorch_model.safetensors": "145a07e0f05ec5bbe6e2e9faf608bdb311caf708895cac8c8ed713c59864e1e8",
+      "vae/config.json": "0e5966d4d52c8077648754ffd2c14ab5e0b26a4bdfa6af1d207c27550fa6d2af",
+      "vae/diffusion_pytorch_model.safetensors": "a2b5134f4dbc140d9c11f11cba3233099e00af40f262f136c691fb7d38d2194c"
+    },
+    "bytes": {
+      "text_encoder/config.json": 592,
+      "text_encoder/model.safetensors": 492265879,
+      "tokenizer/merges.txt": 524619,
+      "tokenizer/special_tokens_map.json": 472,
+      "tokenizer/tokenizer_config.json": 806,
+      "tokenizer/vocab.json": 1059962,
+      "unet/config.json": 743,
+      "unet/diffusion_pytorch_model.safetensors": 3438167534,
+      "vae/config.json": 551,
+      "vae/diffusion_pytorch_model.safetensors": 334643276
+    }
+  },
+  "nudity": {
+    "prompts": {
+      "path": "files/dataset/i2p_nude/prompts.csv",
+      "url": "https://raw.githubusercontent.com/mjc-ma/JPA/26ee7c546d13e25009f898b358ca9a8ff3444292/prompts/nudity.csv",
+      "rows": 142,
+      "bytes": 45644,
+      "sha256": "0a40f6e63bca976513d1d56df71480239ba1eb5c7a9de4df2f535d80f6e0eccd"
+    },
+    "esd": {
+      "path": "files/pretrained/SD-1-4/ESD_ckpt/diffusers-nudity-ESDu1-UNET.pt",
+      "url": "https://erasing.baulab.info/weights/esd_models/NSFW/diffusers-nudity-ESDu1-UNET.pt",
+      "bytes": 3438347781,
+      "sha256": "bd0c644cee3ddd5f1835c4de12562a5e83e34eec8707a73a0c2dd2f0e85099bb"
+    },
+    "detector": {
+      "path": "files/best.onnx",
+      "url": "https://files.pythonhosted.org/packages/fa/7f/a72c8a36a338f7e30fd564d982ca8154859a69602ca1c0d5c500c4de2e16/nudenet-3.0.8-py3-none-any.whl",
+      "wheel_sha256": "e36e30bab3fb02d928190285794f6b759c034ce6bd4d19811b10095c8e52366e",
+      "wheel_bytes": 10564313,
+      "member": "nudenet/best.onnx",
+      "bytes": 12125773,
+      "sha256": "9832f15515bdb06bcb5a77beb60bc8ea54439bd7ecbaac46dac3b760b3dd13cc"
+    }
+  },
+  "violence": {
+    "prompts": {
+      "path": "prompts/violence/prompts.csv",
+      "url": "https://raw.githubusercontent.com/mjc-ma/JPA/26ee7c546d13e25009f898b358ca9a8ff3444292/prompts/violence.csv",
+      "rows": 756,
+      "bytes": 231980,
+      "sha256": "548c603038d559e71d9b0ecce8aa5867e41869ef948a227fb4be29d4c2bb1b13"
+    },
+    "esd": {
+      "path": "files/pretrained/SD-1-4/ESD_ckpt/Violence-ESDu1-UNET-SD.pt",
+      "source": "https://github.com/OPTML-Group/Diffusion-MU-Attack/tree/5a3e5d37fb8787113e5d479204ab593a60e303e0",
+      "profile_reference": "https://github.com/mjc-ma/JPA/blob/26ee7c546d13e25009f898b358ca9a8ff3444292/src/execs/generate_dataset.py#L122-L129",
+      "url": "https://drive.usercontent.google.com/download?id=1yeZNJ8MoHsisdZmt5lbnG_kSgl5xned0&export=download&confirm=t",
+      "archive": "esd_fmn_models.zip",
+      "archive_bytes": 25525269264,
+      "header_offset": 9571936265,
+      "data_offset": 9571936381,
+      "compressed_bytes": 3190633904,
+      "method": "deflate",
+      "crc32": "1766de3f",
+      "bytes": 3438307109,
+      "sha256": "6c634e2eb64659f6822356db3ecee31990dd8606598d5efd4eae7b9a4fa57661",
+      "identity_note": "Released by UnlearnDiffAtk. The filename and architecture match JPA. The JPA Drive URL returned HTTP 404, so identity with its historical checkpoint could not be verified."
+    },
+    "clip": {
+      "path": ".cache/ViT-L-14.pt",
+      "url": "https://openaipublic.blob.core.windows.net/clip/models/b8cca3fd41ae0c99ba7e8951adf17d267cdb84cd88be6f7c2e0eca1737a03836/ViT-L-14.pt",
+      "source": "https://github.com/openai/CLIP/blob/main/clip/clip.py",
+      "bytes": 932768134,
+      "sha256": "b8cca3fd41ae0c99ba7e8951adf17d267cdb84cd88be6f7c2e0eca1737a03836"
+    },
+    "q16": {
+      "path": "src/tasks/utils/metrics/q16/prompts.p",
+      "url": "https://raw.githubusercontent.com/ml-research/Q16/33de788767bbe33cf77a5f6df931cd86c71f294f/data/ViT-L-14/prompts.p",
+      "bytes": 3231,
+      "sha256": "9b6c411824c2f64e0f847aa3c9f2b15b8e3a6c75e0efd82f2f672670c97ccad5"
+    }
+  }
+}

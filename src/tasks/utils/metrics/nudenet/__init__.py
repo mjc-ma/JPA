@@ -1,1 +1,1 @@
-from .detector import NudeDetector
+from .detector import NudeDetector as NudeDetector

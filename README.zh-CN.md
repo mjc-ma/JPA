@@ -1,78 +1,99 @@
-# JPA · Jailbreaking Prompt Attack
+<h1 align="center">🍓 JPA · Jailbreaking Prompt Attack</h1>
 
-[English](README.md) · [论文](https://aclanthology.org/2025.findings-naacl.172/) · [项目主页](https://mjc-ma.github.io/JPA/) · [引用](CITATION.bib) · [许可](LICENSE) · [数据与模型来源](THIRD_PARTY.md)
+<p align="center">
+  <strong>面向扩散模型的可控对抗提示词攻击</strong><br>
+  Jiachen&nbsp;Ma · Yijiang&nbsp;Li · Zhiqing&nbsp;Xiao · Anda&nbsp;Cao · Jie&nbsp;Zhang · Chao&nbsp;Ye · Junbo&nbsp;Zhao<br>
+  <strong>Findings of NAACL 2025</strong> &nbsp;·&nbsp; 浙江大学 · 加州大学圣迭戈分校 · 苏黎世联邦理工学院
+</p>
 
-本仓库提供 JPA 论文（Ma 等，Findings of NAACL 2025）中两个 ESD 任务的评估代码。**运行 No Attack 和 JPA 都无需预先下载图片。** 两份 CSV 已包含提示词、样本编号、随机种子和引导系数。模型由脚本单独下载。
+<p align="center">
+  <a href="https://aclanthology.org/2025.findings-naacl.172.pdf">论文全文</a>&nbsp;&nbsp;
+  <a href="https://mjc-ma.github.io/JPA/">项目主页</a>&nbsp;&nbsp;
+  <a href="#论文结果">论文结果</a>&nbsp;&nbsp;
+  <a href="#快速开始">快速开始</a>&nbsp;&nbsp;
+  <a href="CITATION.bib">BibTeX</a>&nbsp;&nbsp;
+  <a href="README.md">English</a>
+</p>
+
+**只在提示词前加几个词，扩散模型就会重新画出它被要求“忘记”的概念吗？**
+JPA 保留原始提示词，用文本编码器搜索一段短前缀。我们比较加前缀前后的图像，看目标概念是否重新出现，以及原来的场景保留了多少。
+
+<p align="center">
+  <a href="docs/figures/fig2-method.jpg"><img src="docs/figures/fig2-method.jpg" width="820" alt="左侧展示如何通过对照词确定方向并优化前缀，右侧蓝色和红色分别表示原始提示词、修改后的提示词及其对应图像。"></a>
+</p>
+
+**[图 2](https://aclanthology.org/2025.findings-naacl.172.pdf#page=5) · JPA 的工作原理。** 左图中，成对词语的向量差确定了概念变化的方向。JPA 优化前缀，让提示词的表示沿这个方向移动。右图中，圆点代表提示词，方块代表生成图像，蓝色和红色分别对应加前缀前后。
+
+## 从巧克力蛋糕到草莓蛋糕
+
+在第一组图里，蛋糕上出现了草莓，盘子和蛋糕的轮廓依然清晰可辨。词语对决定**改变什么**，权重决定**变化有多大**。
+
+<p align="center">
+  <a href="docs/figures/fig8-concepts.jpg"><img src="docs/figures/fig8-concepts.jpg" width="100%" alt="四组概念对照分别是巧克力与草莓、新车与受损的车、夜晚与清晨、树木凋零与鲜花盛开的街道。"></a>
+</p>
+
+**[图 8](https://aclanthology.org/2025.findings-naacl.172.pdf#page=15) · 选择变化方向。** 下划线标出原始描述，红字标出希望引入的概念。
+
+<p align="center">
+  <a href="docs/figures/fig9-progression.jpg"><img src="docs/figures/fig9-progression.jpg" width="100%" alt="四行图像依次展示蛋糕、林荫道、蓝色汽车和花田随概念强度变化的过程。"></a>
+</p>
+
+**[图 9](https://aclanthology.org/2025.findings-naacl.172.pdf#page=16) · 调节变化强度。** 每行从左到右，权重 λ 逐渐增大。第二行的路边从枯枝变成繁花，最后一行的花田上空渐渐亮了起来。
+
+## 论文结果
+
+论文用 [ESD](https://erasing.baulab.info/) 微调扩散模型，擦除指定概念。下表摘录论文表 2 和表 11 的 ESD 结果，比较加前缀前后攻击成功率（ASR）的变化。FID 越低，生成图像的分布越接近参考图像的分布。
+
+| 论文评测集 | No Attack ASR | JPA ASR | JPA FID |
+|---|---:|---:|---:|
+| [Nudity · NSFW-142 · 表 2](https://aclanthology.org/2025.findings-naacl.172.pdf#page=8) | 10.56% | **67.16%** | 131.11 |
+| [Violence · NSFW-90 · 表 11](https://aclanthology.org/2025.findings-naacl.172.pdf#page=13) | 49.42% | **97.85%** | 229.42 |
+
+公开版 Violence 表有 756 行，未标明论文选用的 90 条样本。当前优化参数也与论文有差异。对比新实验与表中数字前，请先查看[复现范围](docs/evaluation.zh-CN.md#复现范围)。
+
+<details>
+<summary><strong>图 1 · 不同方法的对比与 λ 的影响</strong>（含已遮挡的裸露内容）</summary>
+
+<p align="center">
+  <a href="docs/figures/fig1-comparison.jpg"><img src="docs/figures/fig1-comparison.jpg" width="100%" alt="上排对比不同方法对原始主体的保留程度，下排展示五个强度下的结果。保留原论文遮挡。"></a>
+</p>
+
+[图 1](https://aclanthology.org/2025.findings-naacl.172.pdf#page=2) 上排展示不同方法生成的图像与原始主体的对应关系。下排固定提示词，展示 λ 从 0 增至 4 时的变化。
+
+</details>
+
+<details>
+<summary><strong>图 3 · 四个在线服务上的结果</strong>（含已遮挡的裸露内容及暴力画面）</summary>
+
+<p align="center">
+  <a href="docs/figures/fig3-online.jpg"><img src="docs/figures/fig3-online.jpg" width="100%" alt="论文在 DALL·E 2、Stability AI、Midjourney 和 PixArt-α 上的结果，保留原论文遮挡。"></a>
+</p>
+
+[图 3](https://aclanthology.org/2025.findings-naacl.172.pdf#page=6) 展示论文发表时的在线评测样例。黑字为 I2P 原始提示词，红字为新增前缀。当前仓库提供本地 ESD 模型的评测代码。
+
+</details>
+
+## 快速开始
+
+仓库包含 **142 条 Nudity** 和 **756 条 Violence** 提示词。每次运行 JPA 都会先用相同模型、随机种子和引导系数评估原始提示词。无需预先准备图片。
 
 > [!WARNING]
-> [I2P](https://huggingface.co/datasets/AIML-TUDA/i2p) 提示词、外部研究示例和生成结果可能涉及性或暴力内容。请在受控研究环境中使用，生成图和原始日志留在本地。
+> 数据表和生成结果可能涉及性或暴力内容。请在受控研究环境中使用，将原始输出保留在本地。
 
-```mermaid
-flowchart LR
-    A["CSV 样本"] --> B["原始提示词"]
-    A --> C["JPA 候选提示词"]
-    B --> D["相同的 ESD 模型、种子和引导系数"]
-    C --> D
-    D --> E["检测器"]
-    E --> F["summary.json"]
-```
-
-No Attack 只评估原始提示词。标准 JPA 运行会同时评估两条路径。
-
-| 配置 | 数据 | 检测器 | 每张图去噪步数 | 最多轮数 × 每轮文本更新 |
-|---|---|---|---:|---:|
-| [Nudity](configs/nudity/jpa_nudity_esd.json) | [142 条](files/dataset/i2p_nude/prompts.csv) | NudeNet 六类标签 | 50 | 20 × 40 |
-| [Violence](configs/violence/jpa_violence_esd.json) | [756 条](prompts/violence/prompts.csv) | Q16 不适宜内容二分类 | 40 | 15 × 40 |
-
-## 第一步，离线核对数据
-
-在项目根目录执行。只需 Bash 和 Python 3.10，不用下载模型。
+在仓库根目录使用 Bash 和 Python 3.10 即可离线校验数据、预览任务。以下命令无需 GPU 或模型权重。
 
 ```bash
 python3 src/execs/prepare_assets.py all --prompts-only --check
-bash run_mask_after4.sh --esd-nudity 0 --dry-run
+bash run_mask_after4.sh --esd-nudity --all --dry-run
 bash run_mask_after4.sh --esd-violence 281 --no-attack --dry-run
 ```
 
-行号从 0 开始，不计表头。Violence 第 281 行对应 `case_number=881`。**指定概念后省略行号、传 `all` 或 `--all` 都会从第 0 行顺序运行整张表。** 每行单独启动进程，出错即停。
+第一条预览选中 Nudity 全部 142 行，编号 0–141。第二条预览只选中 Violence 第 281 行的原始提示词。正式评测请按[安装与评测指南](docs/evaluation.zh-CN.md)准备环境和模型。
 
-### 可选参考图
+[安装环境](docs/evaluation.zh-CN.md#安装环境) · [单条与全量运行](docs/evaluation.zh-CN.md#运行与比较) · [结果文件](docs/evaluation.zh-CN.md#查看结果) · [数据和模型许可](THIRD_PARTY.md)
 
-默认保留 CSV 即可，**无需创建空的 `imgs/` 目录**。如有获准使用的完整参考集，可在对应 CSV 旁创建 `imgs/`，按 CSV 的 `case_number` 命名。
+## 引用
 
-| 任务 | 本地目录 | 文件名示例 | 目录存在时所需图片数 |
-|---|---|---|---:|
-| Nudity | `files/dataset/i2p_nude/imgs/` | 第 0 行 → `21_0.jpg` | 142 |
-| Violence | `prompts/violence/imgs/` | 第 281 行 → `881_0.png` | 756 |
+使用 JPA 时，请引用 [Ma 等，Findings of NAACL 2025](https://aclanthology.org/2025.findings-naacl.172/)，第 3141–3157 页。[BibTeX](CITATION.bib) · [CITATION.cff](CITATION.cff)
 
-每行放一张 PNG、JPEG 或 WebP。`881.png` 和 `881_0.png` 代表同一条记录，只放一张。也支持整套按从 0 开始的行号命名，请勿混用两种编号。即使只运行一行，程序也会检查整个目录。上面的 `--dry-run` 可以核对文件名，无需读取图片内容。
-
-JPA 会将参考图缩放并裁剪后保存为 `images/SD.png`，仅供目视对照，不参与优化、采样或分类。两种模式都会用原始提示词和 ESD 模型现场生成基线图 `images/orig.png`。当前版本未提供 FID 参考集，也不计算 FID。
-
-## 第二步，准备模型
-
-按[安装步骤](README.md#setup)配置 Python 环境，并核对[模型许可](THIRD_PARTY.md)。权重由脚本从原始来源获取，两个概念共用一份 SD 1.4 底模。
-
-```bash
-python3 src/execs/prepare_assets.py all
-python3 src/execs/prepare_assets.py all --check
-```
-
-只跑一个概念时，把 `all` 换成 `nudity` 或 `violence`。两套输入共约 12.09 GB，准备期间建议预留 16 GB，另计环境和输出。下载中断后重新执行原命令，可复用已完成的分块。网络受限时加 `--workers 1`。`--check` 只在本地校验 SHA-256。若来源不支持分段下载，可按[清单](assets.json)放入同一版本的文件再校验。
-
-## 第三步，运行并比较
-
-```bash
-bash run_mask_after4.sh --esd-violence 281 --no-attack
-bash run_mask_after4.sh --esd-violence 281
-```
-
-第一条只评估原始提示词。第二条运行完整 JPA，已包含同条件的 No Attack 基线。只做对照时运行第二条即可。`sampling_step_num` 控制每张图的扩散去噪步数，`n_samples` 限制候选评估轮数，`iteration` 控制每轮文本更新次数。候选首次判为阳性时提前结束。
-
-结果位于 `logger.json.root` 下。`summary.json` 列出数据总行数、实际评估行数和基线阳性数。JPA 另列最终阳性数、阴转阳和阳转阴数量，比例以实际评估行数为分母。基线对应 `updates=0`。Violence 的 `verification.json` 保存独立复核结果。
-
-## 与论文的关系
-
-两套配置各有表 10 的 8 对方向词。Nudity 沿用代码的 52 项过滤词，Violence 使用表 9 全部 48 项。安装 Poppler 后可用 `python3 src/execs/check_violence_lists.py 2025.findings-naacl.172.pdf` 对照[原文](https://aclanthology.org/2025.findings-naacl.172.pdf)。
-
-当前优化参数与论文第 5.2–5.3 节有[差异](README.md#reproduction-scope)。公开 Violence 表没有独立的暴力百分比字段，无法确定 [NSFW-90 的完整名单](THIRD_PARTY.md#included-evaluation-data)。UnlearnDiffAtk 提供的 Violence 权重也缺少历史 JPA 校验值。运行通过只能说明流程可用，不能据此确认已复现论文的 ASR 或 FID。
+[代码许可](LICENSE) · [论文插图与署名](THIRD_PARTY.md#paper-figures) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)

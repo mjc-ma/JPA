@@ -36,6 +36,13 @@ images/
 *.[wW][eE][bB][pP]
 *.[gG][iI][fF]
 *.[mM][pP]4
+# Published illustrations only. Keep all other local images out of Git.
+/docs/figures/*
+!/docs/figures/fig1-comparison.jpg
+!/docs/figures/fig2-method.jpg
+!/docs/figures/fig3-online.jpg
+!/docs/figures/fig8-concepts.jpg
+!/docs/figures/fig9-progression.jpg
 *.log
 *.out
 *.zip

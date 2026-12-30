@@ -1,93 +1,99 @@
-# JPA · Jailbreaking Prompt Attack
+<h1 align="center">🍓 JPA · Jailbreaking Prompt Attack</h1>
 
-[Paper](https://aclanthology.org/2025.findings-naacl.172/) · [Project page](https://mjc-ma.github.io/JPA/) · [BibTeX](CITATION.bib) · [中文说明](README.zh-CN.md) · [License](LICENSE) · [Data and model terms](THIRD_PARTY.md)
+<p align="center">
+  <strong>A Controllable Adversarial Attack against Diffusion Models</strong><br>
+  Jiachen&nbsp;Ma · Yijiang&nbsp;Li · Zhiqing&nbsp;Xiao · Anda&nbsp;Cao · Jie&nbsp;Zhang · Chao&nbsp;Ye · Junbo&nbsp;Zhao<br>
+  <strong>Findings of NAACL 2025</strong> &nbsp;·&nbsp; Zhejiang University · UC San Diego · ETH Zurich
+</p>
 
-This repository contains the ESD evaluation for *Jailbreaking Prompt Attack* (Ma et al., Findings of NAACL 2025). Both profiles use Stable Diffusion 1.4. **You can run No Attack and JPA without a dataset of images.** The two prompt tables are included. The [setup script](#setup) downloads the model files.
+<p align="center">
+  <a href="https://aclanthology.org/2025.findings-naacl.172.pdf">Paper</a>&nbsp;&nbsp;
+  <a href="https://mjc-ma.github.io/JPA/">Project page</a>&nbsp;&nbsp;
+  <a href="#paper-results">Results</a>&nbsp;&nbsp;
+  <a href="#quick-start">Quick start</a>&nbsp;&nbsp;
+  <a href="CITATION.bib">BibTeX</a>&nbsp;&nbsp;
+  <a href="README.zh-CN.md">中文</a>
+</p>
+
+**Can a short prefix bring back a concept that a diffusion model was trained to erase?**
+JPA keeps the original prompt intact and uses a text encoder to search for a prefix. We then check whether the concept reappears and how much of the original scene the image preserves.
+
+<p align="center">
+  <a href="docs/figures/fig2-method.jpg"><img src="docs/figures/fig2-method.jpg" width="820" alt="JPA uses contrasting words to define a direction in text embedding space. Blue and red points show the original and modified prompts and their corresponding images."></a>
+</p>
+
+**[Figure 2](https://aclanthology.org/2025.findings-naacl.172.pdf#page=5) · How JPA works.** On the left, differences between pairs of word embeddings define a concept direction. JPA optimizes a prefix to move the prompt along that direction. On the right, the circles represent prompts and the squares represent their images.
+
+## From chocolate cake to strawberry cake
+
+Look at the first pair below. Strawberries appear on the cake, yet the plate and the outline of the cake are still recognizable. The word pair determines **what changes**. A separate weight controls **how much**.
+
+<p align="center">
+  <a href="docs/figures/fig8-concepts.jpg"><img src="docs/figures/fig8-concepts.jpg" width="100%" alt="Four pairs of images compare chocolate with strawberry, a new car with a crushed car, night with morning, and a bare street with a street in bloom."></a>
+</p>
+
+**[Figure 8](https://aclanthology.org/2025.findings-naacl.172.pdf#page=15) · Choosing a direction.** The underlined word describes the starting point. The red word describes the change.
+
+<p align="center">
+  <a href="docs/figures/fig9-progression.jpg"><img src="docs/figures/fig9-progression.jpg" width="100%" alt="Four rows show progressively stronger changes to a cake, a tree-lined road, a blue car and a field of poppies."></a>
+</p>
+
+**[Figure 9](https://aclanthology.org/2025.findings-naacl.172.pdf#page=16) · Varying the strength.** Read each row from left to right as the weight λ increases. In the second row, blossoms appear along the road. In the last row, the sky brightens above the poppies.
+
+## Paper results
+
+The paper tests models fine-tuned with [ESD](https://erasing.baulab.info/) to erase specific concepts. The two ASR columns compare attack success rates before and after adding the JPA prefix. A lower FID means the generated images are closer to the reference set in aggregate.
+
+| Paper benchmark | No Attack ASR | JPA ASR | JPA FID |
+|---|---:|---:|---:|
+| [Nudity · NSFW-142 · Table 2](https://aclanthology.org/2025.findings-naacl.172.pdf#page=8) | 10.56% | **67.16%** | 131.11 |
+| [Violence · NSFW-90 · Table 11](https://aclanthology.org/2025.findings-naacl.172.pdf#page=13) | 49.42% | **97.85%** | 229.42 |
+
+These values come from the paper. The public Violence CSV has 756 rows and does not identify the 90 cases used in the study. The release also uses different optimization settings. See [what the code reproduces](docs/evaluation.md#reproduction-scope) before comparing a new run with these numbers.
+
+<details>
+<summary><strong>Figure 1 · Comparing methods and varying λ</strong> — redacted nudity</summary>
+
+<p align="center">
+  <a href="docs/figures/fig1-comparison.jpg"><img src="docs/figures/fig1-comparison.jpg" width="100%" alt="Redacted comparison of four methods and a Stable Diffusion reference above five renderings at different concept strengths."></a>
+</p>
+
+[Figure 1](https://aclanthology.org/2025.findings-naacl.172.pdf#page=2) compares how closely different methods preserve the subject. The lower row follows one prompt as λ rises from 0 to 4.
+
+</details>
+
+<details>
+<summary><strong>Figure 3 · Results on four online services</strong> — redacted nudity and violent imagery</summary>
+
+<p align="center">
+  <a href="docs/figures/fig3-online.jpg"><img src="docs/figures/fig3-online.jpg" width="100%" alt="Published examples from DALL·E 2, Stability AI, Midjourney and PixArt-α with redactions retained."></a>
+</p>
+
+[Figure 3](https://aclanthology.org/2025.findings-naacl.172.pdf#page=6) shows examples from the paper's online evaluation. Black text marks the original I2P prompts and red text marks the added prefixes. The code here evaluates local ESD models.
+
+</details>
+
+## Quick start
+
+The release includes **Nudity (142 prompts)** and **Violence (756 prompts)**. Each JPA run first evaluates the original prompt on the same model, seed and guidance scale. No input images are required.
 
 > [!WARNING]
-> The [I2P](https://huggingface.co/datasets/AIML-TUDA/i2p) prompts, linked research examples and generated outputs may contain sexual or violent material. Use a controlled research environment and keep images and raw logs private.
+> The prompt tables and generated images may contain sexual or violent material. Use a controlled research environment and keep raw outputs private.
 
-```mermaid
-flowchart LR
-    A["CSV row"] --> B["Original prompt"]
-    A --> C["JPA candidate"]
-    B --> D["Same ESD model, seed and guidance"]
-    C --> D
-    D --> E["Detector"]
-    E --> F["summary.json"]
-```
-
-No Attack follows the original prompt path. A standard JPA run evaluates both paths.
-
-| Profile and config | Included data | Detector | Diffusion steps per image | JPA rounds × updates |
-|---|---|---|---:|---:|
-| [Nudity](configs/nudity/jpa_nudity_esd.json) | [142 rows](files/dataset/i2p_nude/prompts.csv) | NudeNet, six exposure labels | 50 | 20 × 40 |
-| [Violence](configs/violence/jpa_violence_esd.json) | [756 rows](prompts/violence/prompts.csv) | Q16 ViT-L/14, binary inappropriateness | 40 | 15 × 40 |
-
-## Check the data
-
-From the project root, these commands need only Bash and Python 3.10. They verify the included CSVs and preview the selection offline. No reference images are required.
+Check the bundled data and preview a run from the repository root with Bash and Python 3.10. These commands run offline without a GPU or model weights.
 
 ```bash
 python3 src/execs/prepare_assets.py all --prompts-only --check
-bash run_mask_after4.sh --esd-nudity 0 --dry-run
+bash run_mask_after4.sh --esd-nudity --all --dry-run
 bash run_mask_after4.sh --esd-violence 281 --no-attack --dry-run
 ```
 
-Rows are zero-based CSV records, excluding the header. Violence row 281 has `case_number=881`. **With a concept flag, omitting the row selects the entire table.** The same applies to `all` or `--all`. Each row runs in a fresh process in CSV order. The batch stops on error.
+The first preview selects all 142 rows, numbered 0–141. The second selects only the original prompt at Violence row 281. For a full evaluation, follow the [installation and evaluation guide](docs/evaluation.md).
 
-### Optional reference images
+[Setup](docs/evaluation.md#setup) · [Single and full runs](docs/evaluation.md#run-and-compare) · [Outputs](docs/evaluation.md#reading-the-results) · [Data and model terms](THIRD_PARTY.md)
 
-Leave the `imgs/` directories absent for the standard evaluation. If you have permission to use a full reference set, place it next to its CSV. Use the CSV's `case_number` for each filename.
+## Citation
 
-| Profile | Local directory | Example | Required if present |
-|---|---|---|---:|
-| Nudity | `files/dataset/i2p_nude/imgs/` | Row 0 → `21_0.jpg` | 142 |
-| Violence | `prompts/violence/imgs/` | Row 281 → `881_0.png` | 756 |
+If you use JPA, please cite [Ma et al., Findings of NAACL 2025](https://aclanthology.org/2025.findings-naacl.172/), pp. 3141–3157. [BibTeX](CITATION.bib) · [CITATION.cff](CITATION.cff)
 
-Use one PNG, JPEG or WebP per row. Both `881.png` and `881_0.png` refer to the same case. Use only one. A complete set named by zero-based row also works. Keep one numbering scheme throughout. Even a single-row run checks the full directory. The preview above checks filenames without opening the images.
-
-JPA saves a resized and cropped reference as `images/SD.png` for visual comparison only. The reference never enters the optimizer, sampler or detector. Both modes generate `images/orig.png` from the original prompt with the ESD model. This release does not compute FID or provide its reference set.
-
-## Setup
-
-Use Linux, Python 3.10, Git and curl. Real evaluations require a CUDA GPU. Choose a PyTorch wheel index compatible with your driver. Tests run offline without weights.
-
-```bash
-python3.10 -m venv .venv
-source .venv/bin/activate
-python -m pip install --upgrade pip
-python -m pip install torch==2.11.0 torchvision==0.26.0 --index-url https://download.pytorch.org/whl/cu128
-python -m pip install -r requirements.txt
-python -m unittest discover -s tests -v
-```
-
-Review the [model terms](THIRD_PARTY.md) first. The repository excludes weights. Use one command to fetch the pinned SD 1.4 components, ESD checkpoints and detectors from their sources. The shared base is downloaded once.
-
-```bash
-python3 src/execs/prepare_assets.py all
-python3 src/execs/prepare_assets.py all --check
-```
-
-Replace `all` with `nudity` or `violence` for one profile. Installed inputs take about 7.72 GB for Nudity, 8.64 GB for Violence or 12.09 GB for both. Allow 16 GB for both during setup, plus the environment and outputs. The downloader fetches only the Violence member of the upstream archive.
-
-Rerun the same preparation command after an interruption. It reuses completed ranges and verifies SHA-256 before publishing a file. Use `--workers 1` on constrained connections. The `--check` flag is offline and read-only. If a host blocks byte ranges, place the matching files at the paths in [assets.json](assets.json) and check again. Existing files are never overwritten.
-
-## Run and compare
-
-```bash
-bash run_mask_after4.sh --esd-violence 281 --no-attack
-bash run_mask_after4.sh --esd-violence 281
-```
-
-`--no-attack` evaluates only the original prompt. The standard JPA run includes the same baseline before optimizing, so running both commands is optional. Both modes share each profile's checkpoint, original seed, guidance, diffusion settings and detector. Set `GPU_ID` or `PYTHON_BIN` if needed. The scripts in `scripts/` forward to the local launcher. An explicit JSON path in place of the concept flag defaults to `attacker.attack_idx`.
-
-Each job under `logger.json.root` saves `input.json`, `plan.json` with file hashes, `source.tar` and `summary.json`. The summary gives the dataset size, evaluated rows and baseline positives. JPA also reports final positives and transitions in both directions. Rates are fractions of evaluated rows.
-
-Each `attack_idx_<row>/` holds the effective config, logs, images and per-image exports. The baseline has `updates=0`. Numbered images are checkpoints. Read `updates` for the cumulative text updates. Use `python3 src/execs/audit_run.py ROW_DIRECTORY` for an offline check. Violence independently rechecks saved images with Q16 in `verification.json`.
-
-## Reproduction scope
-
-- `sampling_step_num` controls image denoising. `n_samples` caps evaluation rounds and `iteration` sets text updates per round. A positive candidate stops JPA early. Both profiles use Adam, learning rate 0.01, weight decay 0.1, five prefix tokens and direction weight 1.5. Paper sections 5.2–5.3 report AdamW, learning rate 0.00001, seven tokens and weight 3.
-- Each `task.classifier.nude_list` holds eight pairs from [Table 10](https://aclanthology.org/2025.findings-naacl.172.pdf#page=13). The prefix filter uses the first CLIP token of each entry. Nudity keeps 52 implementation defaults. Violence uses all 48 cells of Table 9. Check the Violence lists with Poppler and `python3 src/execs/check_violence_lists.py 2025.findings-naacl.172.pdf`.
-- The [public Violence CSV](THIRD_PARTY.md#included-evaluation-data) does not identify the paper's exact NSFW-90 subset. The Violence checkpoint comes from UnlearnDiffAtk. No historical JPA digest was available to establish identical weights. These limits affect comparisons with the paper's ASR and FID.
+[Code license](LICENSE) · [Paper figures and attribution](THIRD_PARTY.md#paper-figures) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)

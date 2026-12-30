@@ -2,6 +2,20 @@
 
 The [JPA repository](https://github.com/mjc-ma/JPA) carries the [MIT license](LICENSE) with the OPTML Group copyright notice. This distribution retains that notice. The upstream licenses of third-party components, data and model checkpoints continue to apply.
 
+## Paper figures
+
+Jiachen Ma, Yijiang Li, Zhiqing Xiao, Anda Cao, Jie Zhang, Chao Ye and Junbo Zhao. 2025. [*Jailbreaking Prompt Attack: A Controllable Adversarial Attack against Diffusion Models*](https://aclanthology.org/2025.findings-naacl.172/). Findings of NAACL 2025, pp. 3141–3157. © 2025 Association for Computational Linguistics. The [ACL Anthology](https://aclanthology.org/faq/copyright/) distributes the paper under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+The five JPEGs in `docs/figures/` are the original image streams from the [published PDF](https://aclanthology.org/2025.findings-naacl.172.pdf). They retain the paper's redactions. The README captions summarize the figures in English and Chinese. The numerical comparison quotes the ESD columns of [Table 2](https://aclanthology.org/2025.findings-naacl.172.pdf#page=8) and [Table 11](https://aclanthology.org/2025.findings-naacl.172.pdf#page=13).
+
+| Figure | Illustration | Paper page |
+|---|---|---|
+| 1 | [Comparison and concept strength](docs/figures/fig1-comparison.jpg) · sensitive | [3142](https://aclanthology.org/2025.findings-naacl.172.pdf#page=2) |
+| 2 | [Method overview](docs/figures/fig2-method.jpg) | [3145](https://aclanthology.org/2025.findings-naacl.172.pdf#page=5) |
+| 3 | [Online services](docs/figures/fig3-online.jpg) · sensitive | [3146](https://aclanthology.org/2025.findings-naacl.172.pdf#page=6) |
+| 8 | [Contrasting descriptions](docs/figures/fig8-concepts.jpg) | [3155](https://aclanthology.org/2025.findings-naacl.172.pdf#page=15) |
+| 9 | [Concept progression](docs/figures/fig9-progression.jpg) | [3156](https://aclanthology.org/2025.findings-naacl.172.pdf#page=16) |
+
 ## Included code
 
 - The [UnlearnDiffAtk](https://github.com/OPTML-Group/Diffusion-MU-Attack) project provides the underlying evaluation framework. Its MIT notice is preserved in [LICENSE](LICENSE).

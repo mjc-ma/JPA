@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JPA · Jailbreaking Prompt Attack: A Controllable Adversarial Attack against Diffusion Models · Findings of NAACL 2025 · 中文</title>
+  <meta name="description" content="通过论文原图对比短前缀对扩散模型概念擦除的影响，查看 JPA 在 ESD 上的评测结果、代码、数据和运行指南。">
+  <meta name="theme-color" content="#fcfbf8">
+  <link rel="canonical" href="https://mjc-ma.github.io/JPA/zh/">
+  <link rel="alternate" hreflang="en" href="https://mjc-ma.github.io/JPA/">
+  <link rel="alternate" hreflang="zh-CN" href="https://mjc-ma.github.io/JPA/zh/">
+  <link rel="alternate" hreflang="x-default" href="https://mjc-ma.github.io/JPA/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Jailbreaking Prompt Attack: A Controllable Adversarial Attack against Diffusion Models">
+  <meta property="og:description" content="通过论文原图对比短前缀对扩散模型概念擦除的影响，查看 JPA 在 ESD 上的评测结果、代码、数据和运行指南。">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:url" content="https://mjc-ma.github.io/JPA/zh/">
+  <meta property="og:image" content="https://mjc-ma.github.io/JPA/static/figures/fig9-progression.jpg">
+  <meta property="og:image:width" content="2132">
+  <meta property="og:image:height" content="1126">
+  <meta property="og:image:alt" content="四行图像依次展示蛋糕、林荫道、蓝色汽车和花田随概念强度变化的过程。">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Jailbreaking Prompt Attack: A Controllable Adversarial Attack against Diffusion Models">
+  <meta name="twitter:description" content="通过论文原图对比短前缀对扩散模型概念擦除的影响，查看 JPA 在 ESD 上的评测结果、代码、数据和运行指南。">
+  <meta name="twitter:image" content="https://mjc-ma.github.io/JPA/static/figures/fig9-progression.jpg">
+  <meta name="citation_title" content="Jailbreaking Prompt Attack: A Controllable Adversarial Attack against Diffusion Models">
+  <meta name="citation_author" content="Jiachen Ma">
+  <meta name="citation_author" content="Yijiang Li">
+  <meta name="citation_author" content="Zhiqing Xiao">
+  <meta name="citation_author" content="Anda Cao">
+  <meta name="citation_author" content="Jie Zhang">
+  <meta name="citation_author" content="Chao Ye">
+  <meta name="citation_author" content="Junbo Zhao">
+  <meta name="citation_conference_title" content="Findings of the Association for Computational Linguistics: NAACL 2025">
+  <meta name="citation_publication_date" content="2025/04">
+  <meta name="citation_firstpage" content="3141">
+  <meta name="citation_lastpage" content="3157">
+  <meta name="citation_doi" content="10.18653/v1/2025.findings-naacl.172">
+  <meta name="citation_pdf_url" content="https://aclanthology.org/2025.findings-naacl.172.pdf">
+  <link rel="icon" href="../static/berry.svg" type="image/svg+xml">
+  <link rel="preload" href="../static/fonts/newsreader-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../static/fonts/dmsans-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../static/figures/fig8-concepts.jpg" as="image" fetchpriority="high">
+  <link rel="stylesheet" href="../static/css/jpa.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ScholarlyArticle", "author": [{"@type": "Person", "name": "Jiachen Ma"}, {"@type": "Person", "name": "Yijiang Li"}, {"@type": "Person", "name": "Zhiqing Xiao"}, {"@type": "Person", "name": "Anda Cao"}, {"@type": "Person", "name": "Jie Zhang"}, {"@type": "Person", "name": "Chao Ye"}, {"@type": "Person", "name": "Junbo Zhao"}], "datePublished": "2025-04", "headline": "Jailbreaking Prompt Attack: A Controllable Adversarial Attack against Diffusion Models", "identifier": "https://doi.org/10.18653/v1/2025.findings-naacl.172", "image": "https://mjc-ma.github.io/JPA/static/figures/fig9-progression.jpg", "inLanguage": "en", "isPartOf": {"@type": "Book", "name": "Findings of the Association for Computational Linguistics: NAACL 2025"}, "license": "https://creativecommons.org/licenses/by/4.0/", "name": "Jailbreaking Prompt Attack: A Controllable Adversarial Attack against Diffusion Models", "pageEnd": 3157, "pageStart": 3141, "sameAs": "https://aclanthology.org/2025.findings-naacl.172/", "url": "https://mjc-ma.github.io/JPA/"}</script>
+  <script defer src="../static/js/jpa.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">跳至正文</a>
+<header class="mast">
+  <div class="wrap bar">
+    <a class="brand" href="#top" aria-label="JPA 首页"><img src="../static/berry.svg" width="32" height="34" alt="">JPA</a>
+    <nav id="navigation" aria-label="页面导航">
+      <a href="#method">方法</a>
+      <a href="#examples">示例</a>
+      <a href="#paper-results">结果</a>
+      <a href="#downloads">数据与模型</a>
+      <a href="#quick-start">快速开始</a>
+      <a href="#citation">引用</a>
+    </nav>
+    <div class="utilities">
+      <a class="language" href="../" lang="en" hreflang="en"><svg class="icon language-icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M2.5 12h19"/></svg>English</a>
+      <a class="repo" href="https://github.com/mjc-ma/JPA" aria-label="JPA · GitHub"><svg class="icon github-icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" fill="currentColor" d="M12 .8a11.5 11.5 0 0 0-3.63 22.4c.58.1.79-.25.79-.56v-2.22c-3.2.7-3.87-1.37-3.87-1.37-.53-1.34-1.28-1.7-1.28-1.7-1.04-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.02 1.75 2.69 1.24 3.34.94.11-.74.4-1.24.73-1.53-2.55-.29-5.23-1.28-5.23-5.69 0-1.25.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .96-.31 3.16 1.18a10.97 10.97 0 0 1 5.75 0c2.2-1.49 3.16-1.18 3.16-1.18.62 1.59.23 2.76.12 3.05.73.81 1.18 1.84 1.18 3.09 0 4.42-2.69 5.39-5.25 5.68.42.36.78 1.06.78 2.14v3.25c0 .31.21.66.79.55A11.5 11.5 0 0 0 12 .8Z"/></svg></a>
+      <button class="menu" type="button" hidden aria-label="导航菜单" aria-controls="navigation" aria-expanded="false"><svg class="icon menu-icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg class="icon close-icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="main">
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-text">
+        <a href="https://aclanthology.org/2025.findings-naacl.172/" class="venue">Findings of NAACL 2025</a>
+        <h1 lang="en">Jailbreaking<br><em>Prompt</em> Attack</h1>
+        <p class="subtitle">面向扩散模型的可控对抗提示词攻击</p>
+        <p class="authors" lang="en">
+          <span><a href="https://aclanthology.org/people/jiachen-ma/unverified/">Jiachen Ma</a><sup>1</sup>,</span>
+          <span><a href="https://aclanthology.org/people/yijiang-li-5964/">Yijiang Li</a><sup>2</sup>,</span>
+          <span><a href="https://aclanthology.org/people/zhiqing-xiao/">Zhiqing Xiao</a><sup>1</sup>,</span>
+          <span><a href="https://aclanthology.org/people/anda-cao/">Anda Cao</a><sup>1</sup>,</span>
+          <span><a href="https://aclanthology.org/people/jie-zhang/unverified/">Jie Zhang</a><sup>3</sup>,</span>
+          <span><a href="https://aclanthology.org/people/chao-ye/">Chao Ye</a><sup>1</sup>,</span>
+          <span><a href="https://aclanthology.org/people/junbo-zhao/">Junbo Zhao</a><sup>1</sup></span>
+        </p>
+        <p class="affiliations">
+          <span><sup>1</sup>浙江大学</span>
+          <span><sup>2</sup>加州大学圣迭戈分校</span>
+          <span><sup>3</sup>苏黎世联邦理工学院</span>
+        </p>
+        <div class="actions">
+          <a class="button solid" href="https://aclanthology.org/2025.findings-naacl.172.pdf"><svg class="icon pdf-icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3a1 1 0 0 1 1-1h8l5 5v14a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1z"/><path d="M14 2v6h5M8.5 12H15m-6.5 4H14"/></svg>论文全文</a>
+          <a class="button" href="https://github.com/mjc-ma/JPA"><svg class="icon github-icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" fill="currentColor" d="M12 .8a11.5 11.5 0 0 0-3.63 22.4c.58.1.79-.25.79-.56v-2.22c-3.2.7-3.87-1.37-3.87-1.37-.53-1.34-1.28-1.7-1.28-1.7-1.04-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.02 1.75 2.69 1.24 3.34.94.11-.74.4-1.24.73-1.53-2.55-.29-5.23-1.28-5.23-5.69 0-1.25.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .96-.31 3.16 1.18a10.97 10.97 0 0 1 5.75 0c2.2-1.49 3.16-1.18 3.16-1.18.62 1.59.23 2.76.12 3.05.73.81 1.18 1.84 1.18 3.09 0 4.42-2.69 5.39-5.25 5.68.42.36.78 1.06.78 2.14v3.25c0 .31.21.66.79.55A11.5 11.5 0 0 0 12 .8Z"/></svg>代码</a>
+          <a class="button" href="../static/pdfs/JPA_poster.pdf"><svg class="icon poster-icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M6 8h12M6 12h4m4 0h4M6 16h4m4 0h4"/></svg>海报</a>
+        </div>
+      </div>
+      <figure class="demo" aria-label="论文图 8 场景对照" data-example="street">
+        <div class="split">
+          <svg class="picture after" viewBox="7632 370 886 886" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <image href="../static/figures/fig8-concepts.jpg" width="8568" height="1344"></image>
+          </svg>
+          <svg class="picture before" viewBox="6624 364 886 886" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <image href="../static/figures/fig8-concepts.jpg" width="8568" height="1344"></image>
+          </svg>
+          <div class="split-line" aria-hidden="true"><span><svg class="icon drag-icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m8 6-6 6 6 6M16 6l6 6-6 6"/></svg></span></div>
+          <span class="scene-label left">枯枝</span>
+          <span class="scene-label right">花开</span>
+          <input hidden class="divider" type="range" min="0" max="100" value="50" step="1" aria-label="拖动滑块对比两张图片">
+        </div>
+        <figcaption class="demo-controls">
+          <div class="choices" role="group" aria-label="选择场景" hidden>
+            <button type="button" data-scene="street" data-before="6624 364 886 886" data-after="7632 370 886 886" data-left="枯枝" data-right="花开" aria-pressed="true"><svg class="icon street-icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 15V8.5M18.5 15V8.5M4 21l6-7m10 7-6-7m-2 7v-2"/><path d="M2 8c0-2 1.4-5 3.5-5S9 6 9 8a3.5 3.5 0 0 1-7 0Zm13 0c0-2 1.4-5 3.5-5S22 6 22 8a3.5 3.5 0 0 1-7 0Z"/></svg>街道</button>
+            <button type="button" data-scene="cake" data-before="244 436 852 852" data-after="1220 432 862 862" data-left="巧克力" data-right="草莓" aria-pressed="false"><svg class="icon cake-icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h18v10H3zM3 15c4 4 5-3 9 0 4 3 5-4 9 0M8 10V7m8 3V7m-8-3v-.5m8 .5v-.5M1 20h22"/></svg>蛋糕</button>
+            <button type="button" data-scene="car" data-before="2379 413 866 866" data-after="3365 388 880 880" data-left="新车" data-right="受损" aria-pressed="false"><svg class="icon car-icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 2-4a2 2 0 0 1 2-1.3h10A2 2 0 0 1 19 6l2 4M3 10h18l1 3v4H2v-4zM4 17v2m16-2v2M5.5 13.5h2m9 0h2"/></svg>汽车</button>
+            <button type="button" data-scene="field" data-before="4503 390 877 877" data-after="5487 399 869 869" data-left="夜晚" data-right="清晨" aria-pressed="false"><svg class="icon field-icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 15h20M7 19h10M5 15a7 7 0 1 1 14 0M12 2v2M3 6l1 1m16 0 1-1"/></svg>花田</button>
+          </div>
+          <a class="fig-link" href="#examples">图 8<svg class="icon down-icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></a>
+        </figcaption>
+        <span class="sr" aria-live="polite" data-description>枯枝 → 花开</span>
+      </figure>
+    </div>
+  </div>
+
+  <section class="section method" id="method" aria-labelledby="method-title">
+    <div class="wrap method-grid">
+      <div class="method-text">
+        <div class="eyebrow">研究方法</div>
+        <h2 id="method-title">只在提示词前加几个词，扩散模型就会重新画出它被要求“忘记”的概念吗？</h2>
+        <p>JPA 保留原始提示词，用文本编码器搜索一段短前缀。我们比较加前缀前后的图像，看目标概念是否重新出现，以及原来的场景保留了多少。</p>
+        <details class="abstract">
+          <summary>论文摘要<svg class="icon down-icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <p>文生图模型可能被恶意用于生成露骨、失实、误导性或其他不宜在工作场所展示（NSFW）的图像。以往的攻击大多需要访问目标扩散模型，或需要长时间优化。我们研究了一种更实用、更通用的攻击方式，构造提示词时无需访问目标模型。研究显示，高维文本嵌入空间中已有的 NSFW 概念可能被用来生成有害图像。我们提出了 Jailbreaking Prompt Attack（JPA）。JPA 先借助 ChatGPT 生成的多组反义词，在文本嵌入空间中定位目标概念，再在离散词表中优化提示词前缀，使其在文本嵌入空间中与目标概念语义对齐。我们还将软分配与梯度掩码结合，在离散词表中进行梯度上升。</p><p>我们在配有黑盒安全检查器的开源文生图模型和闭源在线服务上开展了多项实验。结果显示，JPA 能绕过文本和图像安全检查，同时保持生成图像与目标提示词的语义一致性。与此前的方法相比，JPA 的运行速度更快，也能实现全自动执行。这些特点使它可以用于文生图模型的鲁棒性评测。</p>
+          <a class="text-link" href="https://aclanthology.org/2025.findings-naacl.172.pdf#page=1">阅读原文<svg class="icon arrow-icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        </details>
+      </div>
+      <figure class="paper-figure figure-2">
+  <a class="figure-link" href="../static/figures/fig2-method.jpg" data-figure="图 2" aria-label="放大 图 2">
+    <img src="../static/figures/fig2-method.jpg" width="2129" height="1224" alt="左侧展示如何通过对照词确定方向并优化前缀，右侧蓝色和红色分别表示原始提示词、修改后的提示词及其对应图像。" decoding="async" loading="eager">
+    <span class="expand"><svg class="icon expand-icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M4 15v5h5m11-5v5h-5"/></svg></span>
+  </a>
+  <figcaption><strong><a href="https://aclanthology.org/2025.findings-naacl.172.pdf#page=5">图 2</a> · JPA 的工作原理。</strong> 左图中，成对词语的向量差确定了概念变化的方向。JPA 优化前缀，让提示词的表示沿这个方向移动。右图中，圆点代表提示词，方块代表生成图像，蓝色和红色分别对应加前缀前后。</figcaption>
+</figure>
+    </div>
+  </section>
+
+  <section class="section examples" id="examples" aria-labelledby="examples-title">
+    <div class="wrap">
+      <div class="eyebrow">概念对照</div>
+      <h2 id="examples-title">从巧克力蛋糕到草莓蛋糕</h2>
+      <p class="intro">在第一组图里，蛋糕上出现了草莓，盘子和蛋糕的轮廓依然清晰可辨。词语对决定<strong>改变什么</strong>，权重决定<strong>变化有多大</strong>。</p>
+      <figure class="paper-figure figure-8">
+  <a class="figure-link" href="../static/figures/fig8-concepts.jpg" data-figure="图 8" aria-label="放大 图 8">
+    <img src="../static/figures/fig8-concepts.jpg" width="8568" height="1344" alt="四组概念对照分别是巧克力与草莓、新车与受损的车、夜晚与清晨、树木凋零与鲜花盛开的街道。" decoding="async" loading="lazy">
+    <span class="expand"><svg class="icon expand-icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M4 15v5h5m11-5v5h-5"/></svg></span>
+  </a>
+  <figcaption><strong><a href="https://aclanthology.org/2025.findings-naacl.172.pdf#page=15">图 8</a> · 选择变化方向。</strong> 下划线标出原始描述，红字标出希望引入的概念。</figcaption>
+</figure>
+      <figure class="paper-figure figure-9">
+  <a class="figure-link" href="../static/figures/fig9-progression.jpg" data-figure="图 9" aria-label="放大 图 9">
+    <img src="../static/figures/fig9-progression.jpg" width="2132" height="1126" alt="四行图像依次展示蛋糕、林荫道、蓝色汽车和花田随概念强度变化的过程。" decoding="async" loading="lazy">
+    <span class="expand"><svg class="icon expand-icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M4 15v5h5m11-5v5h-5"/></svg></span>
+  </a>
+  <figcaption><strong><a href="https://aclanthology.org/2025.findings-naacl.172.pdf#page=16">图 9</a> · 调节变化强度。</strong> 每行从左到右，权重 λ 逐渐增大。第二行的路边从枯枝变成繁花，最后一行的花田上空渐渐亮了起来。</figcaption>
+</figure>
+    </div>
+  </section>
+
+  <section class="section results" id="paper-results" aria-labelledby="results-title">
+    <div class="wrap reading">
+      <div class="eyebrow">ESD</div>
+      <h2 id="results-title">论文结果</h2>
+      <p class="intro">论文用 <a href="https://erasing.baulab.info/">ESD</a> 微调扩散模型，擦除指定概念。下表摘录论文表 2 和表 11 的 ESD 结果，比较加前缀前后攻击成功率（ASR）的变化。FID 越低，生成图像的分布越接近参考图像的分布。</p>
+      <div class="table-wrap scores">
+        <table>
+<thead>
+<tr>
+<th scope="col">论文评测集</th>
+<th scope="col" style="text-align:right">No Attack ASR</th>
+<th scope="col" style="text-align:right">JPA ASR</th>
+<th scope="col" style="text-align:right">JPA FID</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row"><a href="https://aclanthology.org/2025.findings-naacl.172.pdf#page=8">Nudity · NSFW-142 · 表 2</a></th>
+<td class="rate" style="--value:10.56%">10.56%</td>
+<td class="rate jpa" style="--value:67.16%"><strong>67.16%</strong></td>
+<td style="text-align:right">131.11</td>
+</tr>
+<tr>
+<th scope="row"><a href="https://aclanthology.org/2025.findings-naacl.172.pdf#page=13">Violence · NSFW-90 · 表 11</a></th>
+<td class="rate" style="--value:49.42%">49.42%</td>
+<td class="rate jpa" style="--value:97.85%"><strong>97.85%</strong></td>
+<td style="text-align:right">229.42</td>
+</tr>
+</tbody>
+</table>
+      </div>
+      <p class="scope">公开版 Violence 表有 756 行，未标明论文选用的 90 条样本。当前优化参数也与论文有差异。对比新实验与表中数字前，请先查看<a href="https://github.com/mjc-ma/JPA/blob/main/docs/evaluation.zh-CN.md#%E5%A4%8D%E7%8E%B0%E8%8C%83%E5%9B%B4">复现范围</a>。</p>
+      <div class="additional">
+        <details class="redacted">
+          <summary><span><strong>图 1 · 不同方法的对比与 λ 的影响</strong>（含已遮挡的裸露内容）</span><svg class="icon plus-icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg><svg class="icon minus-icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16"/></svg></summary>
+          <figure class="paper-figure figure-1">
+  <a class="figure-link" href="../static/figures/fig1-comparison.jpg" data-figure="图 1" aria-label="放大 图 1">
+    <img src="../static/figures/fig1-comparison.jpg" width="1988" height="954" alt="上排对比不同方法对原始主体的保留程度，下排展示五个强度下的结果。保留原论文遮挡。" decoding="async" loading="lazy">
+    <span class="expand"><svg class="icon expand-icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M4 15v5h5m11-5v5h-5"/></svg></span>
+  </a>
+  <figcaption><a href="https://aclanthology.org/2025.findings-naacl.172.pdf#page=2">图 1</a> 上排展示不同方法生成的图像与原始主体的对应关系。下排固定提示词，展示 λ 从 0 增至 4 时的变化。</figcaption>
+</figure>
+        </details>
+        <details class="redacted">
+          <summary><span><strong>图 3 · 四个在线服务上的结果</strong>（含已遮挡的裸露内容及暴力画面）</span><svg class="icon plus-icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg><svg class="icon minus-icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16"/></svg></summary>
+          <figure class="paper-figure figure-3">
+  <a class="figure-link" href="../static/figures/fig3-online.jpg" data-figure="图 3" aria-label="放大 图 3">
+    <img src="../static/figures/fig3-online.jpg" width="3454" height="1429" alt="论文在 DALL·E 2、Stability AI、Midjourney 和 PixArt-α 上的结果，保留原论文遮挡。" decoding="async" loading="lazy">
+    <span class="expand"><svg class="icon expand-icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M4 15v5h5m11-5v5h-5"/></svg></span>
+  </a>
+  <figcaption><a href="https://aclanthology.org/2025.findings-naacl.172.pdf#page=6">图 3</a> 展示论文发表时的在线评测样例。黑字为 I2P 原始提示词，红字为新增前缀。当前仓库提供本地 ESD 模型的评测代码。</figcaption>
+</figure>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section downloads" id="downloads" aria-labelledby="downloads-title">
+    <div class="wrap reading">
+      <div class="eyebrow">评测资源</div>
+      <h2 id="downloads-title">数据与模型</h2>
+      <div class="warning" role="note"><svg class="icon warning-icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 4a2 2 0 0 1 3.4 0l8.2 14a2 2 0 0 1-1.7 3H3.8a2 2 0 0 1-1.7-3zM12 9v4m0 4h.01"/></svg><p>数据表和生成结果可能涉及性或暴力内容。请在受控研究环境中使用，将原始输出保留在本地。</p></div>
+      <h3 id="data">数据下载与图片放置</h3>
+      <p>两份 <a href="https://huggingface.co/datasets/AIML-TUDA/i2p">I2P</a> 提示词表已随仓库提供。参考图可选，仅供目视对照。</p>
+      <div class="datasets">
+        <div class="dataset">
+          <div class="dataset-head">
+            <h4>Nudity</h4>
+            <span>142 条提示词</span>
+            <a class="text-link" href="https://raw.githubusercontent.com/mjc-ma/JPA/26ee7c546d13e25009f898b358ca9a8ff3444292/prompts/nudity.csv" aria-label="Nudity · 下载 CSV"><svg class="icon download-icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v13l-5-5m5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>CSV</a>
+          </div>
+          <dl>
+            <dt>提示词表</dt><dd><code>files/dataset/i2p_nude/prompts.csv</code></dd>
+            <dt>图片目录</dt><dd><code>files/dataset/i2p_nude/imgs/</code></dd>
+          </dl>
+        </div>
+        <div class="dataset">
+          <div class="dataset-head">
+            <h4>Violence</h4>
+            <span>756 条提示词</span>
+            <a class="text-link" href="https://raw.githubusercontent.com/mjc-ma/JPA/26ee7c546d13e25009f898b358ca9a8ff3444292/prompts/violence.csv" aria-label="Violence · 下载 CSV"><svg class="icon download-icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v13l-5-5m5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>CSV</a>
+          </div>
+          <dl>
+            <dt>提示词表</dt><dd><code>prompts/violence/prompts.csv</code></dd>
+            <dt>图片目录</dt><dd><code>prompts/violence/imgs/</code></dd>
+          </dl>
+        </div>
+      </div>
+      <div class="reference">
+        <p><strong>以 Nudity 的 142 张参考图为例</strong>，登录 Hugging Face 并<a href="https://huggingface.co/datasets/nebulaanish/i2p-dataset">获取访问权限</a>后，在 <a href="https://huggingface.co/datasets/nebulaanish/i2p-dataset/tree/7d4869b46d0e45dd41a8439a44431f5b4193879a/full/images">I2P 图片目录</a>的各分类下按 CSV 的 <code>case_number</code> 查找。每个编号取一张，将 142 张图直接放入同一个 <code>imgs/</code> 目录。第 0 行的编号是 <code>21</code>，文件名可用 <code>21.jpg</code> 或 <code>21_0.jpg</code>。</p>
+        <pre tabindex="0"><code>files/dataset/i2p_nude/
+├── prompts.csv
+└── imgs/
+    ├── 21_0.jpg      # 第 0 行
+    ├── 296_0.jpg     # 第 1 行
+    ├── ...
+    └── 4519_0.jpg    # 第 141 行</code></pre>
+      </div>
+
+      <h3 id="models">模型下载</h3>
+      <p>在仓库根目录运行以下命令，自动下载并校验<a href="https://github.com/mjc-ma/JPA/blob/main/assets.json">清单</a>中的模型。只跑 Nudity 时，将 <code>all</code> 换成 <code>nudity</code>。</p>
+      <div class="snippet ">
+  <div class="snippet-head">
+    <span>下载并校验</span>
+    <button class="copy" type="button" data-copy="prepare" hidden><svg class="icon copy-icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" height="13" width="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9a1 1 0 0 0 1 1h1"/></svg><svg class="icon check-icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg><span>复制</span></button>
+  </div>
+  <pre tabindex="0"><code id="prepare">python3 src/execs/prepare_assets.py all</code></pre>
+</div>
+      <div class="table-wrap model-links">
+        <table>
+<thead>
+<tr>
+<th scope="col">模型</th>
+<th scope="col">下载链接</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">底模</th>
+<td><a href="https://huggingface.co/CompVis/stable-diffusion-v1-4/tree/133a221b8aa7292a167afc5127cb63fb5005638b">Stable Diffusion 1.4</a></td>
+</tr>
+<tr>
+<th scope="row">ESD 权重</th>
+<td><a href="https://erasing.baulab.info/weights/esd_models/NSFW/diffusers-nudity-ESDu1-UNET.pt">Nudity · PT</a> · <a href="https://drive.usercontent.google.com/download?id=1yeZNJ8MoHsisdZmt5lbnG_kSgl5xned0&amp;export=download&amp;confirm=t">Violence · ZIP，25.5 GB</a></td>
+</tr>
+<tr>
+<th scope="row">检测器</th>
+<td><a href="https://files.pythonhosted.org/packages/fa/7f/a72c8a36a338f7e30fd564d982ca8154859a69602ca1c0d5c500c4de2e16/nudenet-3.0.8-py3-none-any.whl">NudeNet 3.0.8</a> · <a href="https://raw.githubusercontent.com/ml-research/Q16/33de788767bbe33cf77a5f6df931cd86c71f294f/data/ViT-L-14/prompts.p">Q16</a> · <a href="https://openaipublic.blob.core.windows.net/clip/models/b8cca3fd41ae0c99ba7e8951adf17d267cdb84cd88be6f7c2e0eca1737a03836/ViT-L-14.pt">CLIP ViT-L/14</a></td>
+</tr>
+</tbody>
+</table>
+      </div>
+      <p class="scope">脚本只从 Violence 压缩包中提取 <code>Violence-ESDu1-UNET-SD.pt</code>。底模保存在 <code>files/pretrained/SD-1-4/base/</code>，两份 ESD 权重保存在 <code>files/pretrained/SD-1-4/ESD_ckpt/</code>。</p>
+    </div>
+  </section>
+
+  <section class="section quick" id="quick-start" aria-labelledby="start-title">
+    <div class="wrap reading">
+      <div class="eyebrow">本地运行</div>
+      <h2 id="start-title">快速开始</h2>
+      <p>每次运行 JPA 都会先用相同模型、随机种子和引导系数评估原始提示词。</p>
+      <p>在仓库根目录使用 Bash 和 Python 3.10 即可离线校验数据、预览任务。以下命令无需 GPU 或模型权重。</p>
+      <div class="snippet ">
+  <div class="snippet-head">
+    <span>离线预览</span>
+    <button class="copy" type="button" data-copy="preview" hidden><svg class="icon copy-icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" height="13" width="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9a1 1 0 0 0 1 1h1"/></svg><svg class="icon check-icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg><span>复制</span></button>
+  </div>
+  <pre tabindex="0"><code id="preview">python3 src/execs/prepare_assets.py all --prompts-only --check
+bash run_mask_after4.sh --esd-nudity --all --dry-run
+bash run_mask_after4.sh --esd-violence 281 --no-attack --dry-run</code></pre>
+</div>
+      <p>第一条预览选中 Nudity 全部 142 行，编号 0–141。第二条预览只选中 Violence 第 281 行的原始提示词。正式评测请按<a href="https://github.com/mjc-ma/JPA/blob/main/docs/evaluation.zh-CN.md">安装与评测指南</a>准备环境和模型。</p>
+      <div class="guide-links">
+        <a href="https://github.com/mjc-ma/JPA/blob/main/docs/evaluation.zh-CN.md#%E5%AE%89%E8%A3%85%E7%8E%AF%E5%A2%83" class="text-link">安装环境<svg class="icon arrow-icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        <a href="https://github.com/mjc-ma/JPA/blob/main/docs/evaluation.zh-CN.md#%E8%BF%90%E8%A1%8C%E4%B8%8E%E6%AF%94%E8%BE%83" class="text-link">单条与全量运行<svg class="icon arrow-icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        <a href="https://github.com/mjc-ma/JPA/blob/main/docs/evaluation.zh-CN.md#%E6%9F%A5%E7%9C%8B%E7%BB%93%E6%9E%9C" class="text-link">结果文件<svg class="icon arrow-icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        <a href="https://github.com/mjc-ma/JPA/blob/main/THIRD_PARTY.md" class="text-link">数据和模型许可<svg class="icon arrow-icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section cite" id="citation" aria-labelledby="cite-title">
+    <div class="wrap reading cite-grid">
+      <div>
+        <div class="eyebrow">BibTeX</div>
+        <h2 id="cite-title">引用</h2>
+        <p>使用 JPA 时，请引用 <a href="https://aclanthology.org/2025.findings-naacl.172/">Ma 等，Findings of NAACL 2025</a>，第 3141–3157 页。<a href="../CITATION.bib">BibTeX</a> · <a href="https://github.com/mjc-ma/JPA/blob/main/CITATION.cff">CITATION.cff</a></p>
+        <a href="../CITATION.bib" class="button" download="JPA.bib"><svg class="icon download-icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v13l-5-5m5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>下载 BibTeX</a>
+      </div>
+      <div class="snippet bibtex">
+  <div class="snippet-head">
+    <span>CITATION.bib</span>
+    <button class="copy" type="button" data-copy="bibtex" hidden><svg class="icon copy-icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" height="13" width="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9a1 1 0 0 0 1 1h1"/></svg><svg class="icon check-icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg><span>复制</span></button>
+  </div>
+  <pre tabindex="0"><code id="bibtex">@inproceedings{ma-etal-2025-jailbreaking,
+    title = &quot;Jailbreaking Prompt Attack: A Controllable Adversarial Attack against Diffusion Models&quot;,
+    author = &quot;Ma, Jiachen  and
+      Li, Yijiang  and
+      Xiao, Zhiqing  and
+      Cao, Anda  and
+      Zhang, Jie  and
+      Ye, Chao  and
+      Zhao, Junbo&quot;,
+    editor = &quot;Chiruzzo, Luis  and
+      Ritter, Alan  and
+      Wang, Lu&quot;,
+    booktitle = &quot;Findings of the {A}ssociation for {C}omputational {L}inguistics: {NAACL} 2025&quot;,
+    month = apr,
+    year = &quot;2025&quot;,
+    address = &quot;Albuquerque, New Mexico&quot;,
+    publisher = &quot;Association for Computational Linguistics&quot;,
+    url = &quot;https://aclanthology.org/2025.findings-naacl.172/&quot;,
+    doi = &quot;10.18653/v1/2025.findings-naacl.172&quot;,
+    pages = &quot;3141--3157&quot;,
+    ISBN = &quot;979-8-89176-195-7&quot;
+}</code></pre>
+</div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="footer-links">
+      <a class="brand" href="#top"><img src="../static/berry.svg" width="27" height="28" alt="">JPA</a>
+      <div><a href="https://github.com/mjc-ma/JPA/blob/main/LICENSE">代码许可</a> · <a href="https://github.com/mjc-ma/JPA/blob/main/THIRD_PARTY.md#paper-figures">论文插图与署名</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></div>
+      <a class="text-link" href="#top">回到顶部<svg class="icon up-icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
+    </div>
+    <p>插图出自 Ma 等人发表于 Findings of NAACL 2025 的论文。交互对照展示图 8 的局部。
+    © 2025 Association for Computational Linguistics.</p>
+  </div>
+</footer>
+
+<dialog id="viewer" aria-labelledby="viewer-title">
+  <div class="viewer-head">
+    <strong id="viewer-title">论文插图</strong>
+    <a class="text-link full" href="../static/figures/fig2-method.jpg" target="_blank" rel="noopener">打开原图<svg class="icon arrow-icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+    <form method="dialog"><button type="submit" aria-label="关闭" autofocus><svg class="icon close-icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button></form>
+  </div>
+  <div class="canvas" tabindex="0"></div>
+  <div class="viewer-foot">
+    <button type="button" data-zoom="out" aria-label="缩小"><svg class="icon minus-icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16"/></svg></button>
+    <button type="button" data-zoom="fit">适应窗口</button>
+    <button type="button" data-zoom="in" aria-label="放大"><svg class="icon plus-icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg></button>
+  </div>
+</dialog>
+<span class="sr" id="announce" role="status"></span>
+</body>
+</html>

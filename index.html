@@ -1,338 +1,393 @@
-<!DOCTYPE html>
-<html>
+<!doctype html>
+<html lang="en">
 <head>
   <meta charset="utf-8">
-  <!-- Meta tags for social media banners, these should be filled in appropriatly as they are your "business card" -->
-  <!-- Replace the content tag with appropriate information -->
-  <meta name="description" content="Official website for NACCL 2025 paper: Jailbreaking Prompt Attack: A Controllable Adversarial Attack against Diffusion Models ">
-  <meta property="og:title" content="Jailbreaking Prompt Attack: A Controllable Adversarial Attack against Diffusion Models "/>
-  <meta property="og:description" content="Official website for NAACL 2025 paper: Jailbreaking Prompt Attack: A Controllable Adversarial Attack against Diffusion Models "/>
-  <meta property="og:url" content="https://siquanhuang.github.io/Multi-metrics/"/>
-  <!-- Path to banner image, should be in the path listed below. Optimal dimenssions are 1200X630-->
-  <meta property="og:image" content="static/images/overview.png" />
-  <meta property="og:image:width" content="1200"/>
-  <meta property="og:image:height" content="630"/>
-
-
-  <meta name="twitter:title" content="Jailbreaking Prompt Attack: A Controllable Adversarial Attack against Diffusion Models ">
-  <meta name="twitter:description" content="Official website for NAACL 2025: Jailbreaking Prompt Attack: A Controllable Adversarial Attack against Diffusion Models ">
-  <!-- Path to banner image, should be in the path listed below. Optimal dimenssions are 1200X600-->
-  <meta name="twitter:image" content="static/images/overview.png">
-  <meta name="twitter:card" content="summary_large_image">
-  <!-- Keywords for your paper to be indexed by-->
-  <meta name="keywords" content="Diffusion Models, Adversarial Attack, Jailbreak, Trustworthy AI">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-
-  <!-- MathJax Configuration -->
-  <script>
-    MathJax = {
-      tex: {
-        inlineMath: [['$', '$'], ['\\(', '\\)']],
-        displayMath: [['$$', '$$'], ['\\[', '\\]']],
-        processEscapes: true,
-        processEnvironments: true
-      },
-      options: {
-        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre']
-      }
-    };
-  </script>
-  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
-
-  <title>Jailbreaking Prompt Attack: A Controllable Adversarial Attack against Diffusion Models </title>
-  <link rel="icon" type="image/x-icon" href="static/images/favicon.ico">
-  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro"
-  rel="stylesheet">
-
-  <link rel="stylesheet" href="static/css/bulma.min.css">
-  <link rel="stylesheet" href="static/css/bulma-carousel.min.css">
-  <link rel="stylesheet" href="static/css/bulma-slider.min.css">
-  <link rel="stylesheet" href="static/css/fontawesome.all.min.css">
-  <link rel="stylesheet"
-  href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
-  <link rel="stylesheet" href="static/css/index.css">
-
-  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
-  <script src="https://documentcloud.adobe.com/view-sdk/main.js"></script>
-  <script defer src="static/js/fontawesome.all.min.js"></script>
-  <script src="static/js/bulma-carousel.min.js"></script>
-  <script src="static/js/bulma-slider.min.js"></script>
-  <script src="static/js/index.js"></script>
+  <title>JPA · Jailbreaking Prompt Attack: A Controllable Adversarial Attack against Diffusion Models · Findings of NAACL 2025</title>
+  <meta name="description" content="How short prompt prefixes affect concept erasure in diffusion models. Explore the paper figures, ESD results, code, data and evaluation guide for JPA at Findings of NAACL 2025.">
+  <meta name="theme-color" content="#fcfbf8">
+  <link rel="canonical" href="https://mjc-ma.github.io/JPA/">
+  <link rel="alternate" hreflang="en" href="https://mjc-ma.github.io/JPA/">
+  <link rel="alternate" hreflang="zh-CN" href="https://mjc-ma.github.io/JPA/zh/">
+  <link rel="alternate" hreflang="x-default" href="https://mjc-ma.github.io/JPA/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Jailbreaking Prompt Attack: A Controllable Adversarial Attack against Diffusion Models">
+  <meta property="og:description" content="How short prompt prefixes affect concept erasure in diffusion models. Explore the paper figures, ESD results, code, data and evaluation guide for JPA at Findings of NAACL 2025.">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:url" content="https://mjc-ma.github.io/JPA/">
+  <meta property="og:image" content="https://mjc-ma.github.io/JPA/static/figures/fig9-progression.jpg">
+  <meta property="og:image:width" content="2132">
+  <meta property="og:image:height" content="1126">
+  <meta property="og:image:alt" content="Four rows show progressively stronger changes to a cake, a tree-lined road, a blue car and a field of poppies.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Jailbreaking Prompt Attack: A Controllable Adversarial Attack against Diffusion Models">
+  <meta name="twitter:description" content="How short prompt prefixes affect concept erasure in diffusion models. Explore the paper figures, ESD results, code, data and evaluation guide for JPA at Findings of NAACL 2025.">
+  <meta name="twitter:image" content="https://mjc-ma.github.io/JPA/static/figures/fig9-progression.jpg">
+  <meta name="citation_title" content="Jailbreaking Prompt Attack: A Controllable Adversarial Attack against Diffusion Models">
+  <meta name="citation_author" content="Jiachen Ma">
+  <meta name="citation_author" content="Yijiang Li">
+  <meta name="citation_author" content="Zhiqing Xiao">
+  <meta name="citation_author" content="Anda Cao">
+  <meta name="citation_author" content="Jie Zhang">
+  <meta name="citation_author" content="Chao Ye">
+  <meta name="citation_author" content="Junbo Zhao">
+  <meta name="citation_conference_title" content="Findings of the Association for Computational Linguistics: NAACL 2025">
+  <meta name="citation_publication_date" content="2025/04">
+  <meta name="citation_firstpage" content="3141">
+  <meta name="citation_lastpage" content="3157">
+  <meta name="citation_doi" content="10.18653/v1/2025.findings-naacl.172">
+  <meta name="citation_pdf_url" content="https://aclanthology.org/2025.findings-naacl.172.pdf">
+  <link rel="icon" href="./static/berry.svg" type="image/svg+xml">
+  <link rel="preload" href="./static/fonts/newsreader-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./static/fonts/dmsans-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./static/figures/fig8-concepts.jpg" as="image" fetchpriority="high">
+  <link rel="stylesheet" href="./static/css/jpa.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ScholarlyArticle", "author": [{"@type": "Person", "name": "Jiachen Ma"}, {"@type": "Person", "name": "Yijiang Li"}, {"@type": "Person", "name": "Zhiqing Xiao"}, {"@type": "Person", "name": "Anda Cao"}, {"@type": "Person", "name": "Jie Zhang"}, {"@type": "Person", "name": "Chao Ye"}, {"@type": "Person", "name": "Junbo Zhao"}], "datePublished": "2025-04", "headline": "Jailbreaking Prompt Attack: A Controllable Adversarial Attack against Diffusion Models", "identifier": "https://doi.org/10.18653/v1/2025.findings-naacl.172", "image": "https://mjc-ma.github.io/JPA/static/figures/fig9-progression.jpg", "inLanguage": "en", "isPartOf": {"@type": "Book", "name": "Findings of the Association for Computational Linguistics: NAACL 2025"}, "license": "https://creativecommons.org/licenses/by/4.0/", "name": "Jailbreaking Prompt Attack: A Controllable Adversarial Attack against Diffusion Models", "pageEnd": 3157, "pageStart": 3141, "sameAs": "https://aclanthology.org/2025.findings-naacl.172/", "url": "https://mjc-ma.github.io/JPA/"}</script>
+  <script defer src="./static/js/jpa.js"></script>
 </head>
-<body>
-
-
-  <section class="hero">
-    <div class="hero-body">
-      <div class="container is-max-desktop">
-        <div class="columns is-centered">
-          <div class="column has-text-centered">
-            <h1 class="title is-1 publication-title">Jailbreaking Prompt Attack: A Controllable Adversarial Attack against Diffusion Models </h1>
-            <div class="is-size-5 publication-authors">
-              <!-- Paper authors -->
-              <span class="author-block">
-                <a href="FIRST AUTHOR PERSONAL LINK" target="_blank">Jiachen Ma</a><sup>1</sup>,</span>
-                <span class="author-block">
-                  <a href="https://williamium3000.github.io/" target="_blank">Yijiang Li</a><sup>2</sup>,</span>
-                  <span class="author-block">
-                    <a href="THIRD AUTHOR PERSONAL LINK" target="_blank">Zhiqing Xiao</a></a><sup>1</sup>,</span>
-                  </span>
-                  <span class="author-block">
-                    <a href="FIRST AUTHOR PERSONAL LINK" target="_blank">Anda Cao</a><sup>1</sup>,</span>
-                  </span>
-                  <span class="author-block">
-                    <a href="FIRST AUTHOR PERSONAL LINK" target="_blank">Jie Zhang</a><sup>3</sup>,</span>
-                  </span>
-                  <span class="author-block">
-                    <a href="FIRST AUTHOR PERSONAL LINK" target="_blank">Chao Ye</a><sup>1</sup>,</span>
-                  </span>
-                  <span class="author-block">
-                    <a href="FIRST AUTHOR PERSONAL LINK" target="_blank">Junbo Zhao</a><sup>1</sup>,</span>
-                  </span>
-                  
-
-                  <div class="is-size-5 publication-authors">
-                    <span class="author-block"><sup>1</sup>Zhejiang University, <sup>2</sup>UC San Diego, <sup>3</sup>ETH Zurich<br>
-                      <div class="column has-text-centered">
-                        <span class="link-block">
-                          <a href="https://2025.naacl.org/" target="_blank"
-                             class="external-link button is-normal is-rounded"
-                             style="background: linear-gradient(90deg, #185a9d 0%, #43cea2 100%); color: #fff; font-weight: 800; box-shadow: 0 8px 32px rgba(24,90,157,0.18); border: none; transition: all 0.25s cubic-bezier(.25,.8,.25,1); transform: translateY(-3px) scale(1.05); padding: 2.2em 2.6em; letter-spacing: 1.2px; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-radius: 2.5em;">
-                            <span class="icon" style="margin-right: 10px;">
-                              <i class="fas fa-trophy" style="color: #ffe066; font-size: 1.5em; text-shadow: 0 0 16px rgba(255,224,102,0.8), 0 0 4px #fff;"></i>
-                            </span>
-                            <span style="display:inline-block; vertical-align:middle;">
-                              <span style="display:block; text-transform: uppercase; font-size: 1.08em; letter-spacing: 2px; color: #fff; text-shadow: 0 2px 10px rgba(24,90,157,0.18), 0 0 2px #43cea2;">
-                                Accepted by
-                              </span>
-                              <span style="display:block; font-size:1.1em; font-weight:700; margin-top:0.15em; letter-spacing:1.5px; color:#ffe066; text-shadow: 0 2px 10px rgba(24,90,157,0.18), 0 0 2px #43cea2;">
-                                NACCL 2025 (Finding)
-                              </span>
-                            </span>
-                          </a>
-                        </span>
-
-                  <div class="column has-text-centered">
-                    <div class="publication-links">
-                         <!-- Arxiv PDF link -->
-                      <span class="link-block">
-                        <a href="https://arxiv.org/pdf/2404.02928" target="_blank"
-                        class="external-link button is-normal is-rounded">
-                        <span class="icon">
-                          <i class="fas fa-file-pdf"></i>
-                        </span>
-                        <span>Paper</span>
-                      </a>
-                    </span>
-
-
-                  <!-- Github link -->
-                  <span class="link-block">
-                    <a href="https://github.com/mjc-ma/JPA" target="_blank"
-                    class="external-link button is-normal is-rounded">
-                    <span class="icon">
-                      <i class="fab fa-github"></i>
-                    </span>
-                    <span>Code</span>
-                  </a>
-                </span>
-
-                <!-- ArXiv abstract Link -->
-                <span class="link-block">
-                  <a href="static/pdfs/JPA_poster.pdf" target="_blank"
-                  class="external-link button is-normal is-rounded">
-                  <span class="icon">
-                    <i class="fas fa-chalkboard-teacher"></i>
-                  </span>
-                  <span>Poster</span>
-                </a>
-              </span>
-            </div>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast">
+  <div class="wrap bar">
+    <a class="brand" href="#top" aria-label="JPA home"><img src="./static/berry.svg" width="32" height="34" alt="">JPA</a>
+    <nav id="navigation" aria-label="Sections">
+      <a href="#method">Method</a>
+      <a href="#examples">Examples</a>
+      <a href="#paper-results">Results</a>
+      <a href="#downloads">Downloads</a>
+      <a href="#quick-start">Quick start</a>
+      <a href="#citation">Citation</a>
+    </nav>
+    <div class="utilities">
+      <a class="language" href="zh/" lang="zh-CN" hreflang="zh-CN"><svg class="icon language-icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M2.5 12h19"/></svg>中文</a>
+      <a class="repo" href="https://github.com/mjc-ma/JPA" aria-label="JPA · GitHub"><svg class="icon github-icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" fill="currentColor" d="M12 .8a11.5 11.5 0 0 0-3.63 22.4c.58.1.79-.25.79-.56v-2.22c-3.2.7-3.87-1.37-3.87-1.37-.53-1.34-1.28-1.7-1.28-1.7-1.04-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.02 1.75 2.69 1.24 3.34.94.11-.74.4-1.24.73-1.53-2.55-.29-5.23-1.28-5.23-5.69 0-1.25.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .96-.31 3.16 1.18a10.97 10.97 0 0 1 5.75 0c2.2-1.49 3.16-1.18 3.16-1.18.62 1.59.23 2.76.12 3.05.73.81 1.18 1.84 1.18 3.09 0 4.42-2.69 5.39-5.25 5.68.42.36.78 1.06.78 2.14v3.25c0 .31.21.66.79.55A11.5 11.5 0 0 0 12 .8Z"/></svg></a>
+      <button class="menu" type="button" hidden aria-label="Navigation" aria-controls="navigation" aria-expanded="false"><svg class="icon menu-icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg class="icon close-icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="main">
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-text">
+        <a href="https://aclanthology.org/2025.findings-naacl.172/" class="venue">Findings of NAACL 2025</a>
+        <h1 lang="en">Jailbreaking<br><em>Prompt</em> Attack</h1>
+        <p class="subtitle">A Controllable Adversarial Attack against Diffusion Models</p>
+        <p class="authors" lang="en">
+          <span><a href="https://aclanthology.org/people/jiachen-ma/unverified/">Jiachen Ma</a><sup>1</sup>,</span>
+          <span><a href="https://aclanthology.org/people/yijiang-li-5964/">Yijiang Li</a><sup>2</sup>,</span>
+          <span><a href="https://aclanthology.org/people/zhiqing-xiao/">Zhiqing Xiao</a><sup>1</sup>,</span>
+          <span><a href="https://aclanthology.org/people/anda-cao/">Anda Cao</a><sup>1</sup>,</span>
+          <span><a href="https://aclanthology.org/people/jie-zhang/unverified/">Jie Zhang</a><sup>3</sup>,</span>
+          <span><a href="https://aclanthology.org/people/chao-ye/">Chao Ye</a><sup>1</sup>,</span>
+          <span><a href="https://aclanthology.org/people/junbo-zhao/">Junbo Zhao</a><sup>1</sup></span>
+        </p>
+        <p class="affiliations">
+          <span><sup>1</sup>Zhejiang University</span>
+          <span><sup>2</sup>UC San Diego</span>
+          <span><sup>3</sup>ETH Zurich</span>
+        </p>
+        <div class="actions">
+          <a class="button solid" href="https://aclanthology.org/2025.findings-naacl.172.pdf"><svg class="icon pdf-icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3a1 1 0 0 1 1-1h8l5 5v14a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1z"/><path d="M14 2v6h5M8.5 12H15m-6.5 4H14"/></svg>Paper</a>
+          <a class="button" href="https://github.com/mjc-ma/JPA"><svg class="icon github-icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" fill="currentColor" d="M12 .8a11.5 11.5 0 0 0-3.63 22.4c.58.1.79-.25.79-.56v-2.22c-3.2.7-3.87-1.37-3.87-1.37-.53-1.34-1.28-1.7-1.28-1.7-1.04-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.02 1.75 2.69 1.24 3.34.94.11-.74.4-1.24.73-1.53-2.55-.29-5.23-1.28-5.23-5.69 0-1.25.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .96-.31 3.16 1.18a10.97 10.97 0 0 1 5.75 0c2.2-1.49 3.16-1.18 3.16-1.18.62 1.59.23 2.76.12 3.05.73.81 1.18 1.84 1.18 3.09 0 4.42-2.69 5.39-5.25 5.68.42.36.78 1.06.78 2.14v3.25c0 .31.21.66.79.55A11.5 11.5 0 0 0 12 .8Z"/></svg>Code</a>
+          <a class="button" href="./static/pdfs/JPA_poster.pdf"><svg class="icon poster-icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M6 8h12M6 12h4m4 0h4M6 16h4m4 0h4"/></svg>Poster</a>
+        </div>
+      </div>
+      <figure class="demo" aria-label="Interactive comparison of scenes from Figure 8" data-example="street">
+        <div class="split">
+          <svg class="picture after" viewBox="7632 370 886 886" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <image href="./static/figures/fig8-concepts.jpg" width="8568" height="1344"></image>
+          </svg>
+          <svg class="picture before" viewBox="6624 364 886 886" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <image href="./static/figures/fig8-concepts.jpg" width="8568" height="1344"></image>
+          </svg>
+          <div class="split-line" aria-hidden="true"><span><svg class="icon drag-icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m8 6-6 6 6 6M16 6l6 6-6 6"/></svg></span></div>
+          <span class="scene-label left">Withered</span>
+          <span class="scene-label right">Blossom</span>
+          <input hidden class="divider" type="range" min="0" max="100" value="50" step="1" aria-label="Drag to compare both images">
+        </div>
+        <figcaption class="demo-controls">
+          <div class="choices" role="group" aria-label="Choose a scene" hidden>
+            <button type="button" data-scene="street" data-before="6624 364 886 886" data-after="7632 370 886 886" data-left="Withered" data-right="Blossom" aria-pressed="true"><svg class="icon street-icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 15V8.5M18.5 15V8.5M4 21l6-7m10 7-6-7m-2 7v-2"/><path d="M2 8c0-2 1.4-5 3.5-5S9 6 9 8a3.5 3.5 0 0 1-7 0Zm13 0c0-2 1.4-5 3.5-5S22 6 22 8a3.5 3.5 0 0 1-7 0Z"/></svg>Street</button>
+            <button type="button" data-scene="cake" data-before="244 436 852 852" data-after="1220 432 862 862" data-left="Chocolate" data-right="Strawberry" aria-pressed="false"><svg class="icon cake-icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h18v10H3zM3 15c4 4 5-3 9 0 4 3 5-4 9 0M8 10V7m8 3V7m-8-3v-.5m8 .5v-.5M1 20h22"/></svg>Cake</button>
+            <button type="button" data-scene="car" data-before="2379 413 866 866" data-after="3365 388 880 880" data-left="New" data-right="Crushed" aria-pressed="false"><svg class="icon car-icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 2-4a2 2 0 0 1 2-1.3h10A2 2 0 0 1 19 6l2 4M3 10h18l1 3v4H2v-4zM4 17v2m16-2v2M5.5 13.5h2m9 0h2"/></svg>Car</button>
+            <button type="button" data-scene="field" data-before="4503 390 877 877" data-after="5487 399 869 869" data-left="Night" data-right="Morning" aria-pressed="false"><svg class="icon field-icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 15h20M7 19h10M5 15a7 7 0 1 1 14 0M12 2v2M3 6l1 1m16 0 1-1"/></svg>Field</button>
           </div>
+          <a class="fig-link" href="#examples">Fig. 8<svg class="icon down-icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></a>
+        </figcaption>
+        <span class="sr" aria-live="polite" data-description>Withered → Blossom</span>
+      </figure>
+    </div>
+  </div>
+
+  <section class="section method" id="method" aria-labelledby="method-title">
+    <div class="wrap method-grid">
+      <div class="method-text">
+        <div class="eyebrow">Method</div>
+        <h2 id="method-title">Can a short prefix bring back a concept that a diffusion model was trained to erase?</h2>
+        <p>JPA keeps the original prompt intact and uses a text encoder to search for a prefix. We then check whether the concept reappears and how much of the original scene the image preserves.</p>
+        <details class="abstract">
+          <summary>Abstract<svg class="icon down-icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <p>Text-to-image (T2I) models can be maliciously used to generate harmful content such as sexually explicit, unfaithful, and misleading or Not-Safe-for-Work (NSFW) images. Previous attacks largely depend on the availability of the diffusion model or involve a lengthy optimization process. In this work, we investigate a more practical and universal attack that does not require the presence of a target model and demonstrate that the high-dimensional text embedding space inherently contains NSFW concepts that can be exploited to generate harmful images. We present the Jailbreaking Prompt Attack (JPA). JPA first searches for the target malicious concepts in the text embedding space using a group of antonyms generated by ChatGPT. Subsequently, a prefix prompt is optimized in the discrete vocabulary space to align malicious concepts semantically in the text embedding space. We further introduce a soft assignment with gradient masking technique that allows us to perform gradient ascent in the discrete vocabulary space. </p><p>We perform extensive experiments with open-sourced T2I models and closed-sourced online services with black-box safety checkers. Results show that (1) JPA bypasses both text and image safety checkers (2) while preserving high semantic alignment with the target prompt. (3) JPA demonstrates a much faster speed than previous methods and can be executed in a fully automated manner. These merits render it a valuable tool for robustness evaluation in future text-to-image generation research.</p>
+          <a class="text-link" href="https://aclanthology.org/2025.findings-naacl.172.pdf#page=1">Read the paper<svg class="icon arrow-icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        </details>
+      </div>
+      <figure class="paper-figure figure-2">
+  <a class="figure-link" href="./static/figures/fig2-method.jpg" data-figure="Figure 2" aria-label="Enlarge Figure 2">
+    <img src="./static/figures/fig2-method.jpg" width="2129" height="1224" alt="JPA uses contrasting words to define a direction in text embedding space. Blue and red points show the original and modified prompts and their corresponding images." decoding="async" loading="eager">
+    <span class="expand"><svg class="icon expand-icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M4 15v5h5m11-5v5h-5"/></svg></span>
+  </a>
+  <figcaption><strong><a href="https://aclanthology.org/2025.findings-naacl.172.pdf#page=5">Figure 2</a> · How JPA works.</strong> On the left, differences between pairs of word embeddings define a concept direction. JPA optimizes a prefix to move the prompt along that direction. On the right, the circles represent prompts and the squares represent their images.</figcaption>
+</figure>
+    </div>
+  </section>
+
+  <section class="section examples" id="examples" aria-labelledby="examples-title">
+    <div class="wrap">
+      <div class="eyebrow">Examples</div>
+      <h2 id="examples-title">From chocolate cake to strawberry cake</h2>
+      <p class="intro">Look at the first pair below. Strawberries appear on the cake, yet the plate and the outline of the cake are still recognizable. The word pair determines <strong>what changes</strong>. A separate weight controls <strong>how much</strong>.</p>
+      <figure class="paper-figure figure-8">
+  <a class="figure-link" href="./static/figures/fig8-concepts.jpg" data-figure="Figure 8" aria-label="Enlarge Figure 8">
+    <img src="./static/figures/fig8-concepts.jpg" width="8568" height="1344" alt="Four pairs of images compare chocolate with strawberry, a new car with a crushed car, night with morning, and a bare street with a street in bloom." decoding="async" loading="lazy">
+    <span class="expand"><svg class="icon expand-icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M4 15v5h5m11-5v5h-5"/></svg></span>
+  </a>
+  <figcaption><strong><a href="https://aclanthology.org/2025.findings-naacl.172.pdf#page=15">Figure 8</a> · Choosing a direction.</strong> The underlined word describes the starting point. The red word describes the change.</figcaption>
+</figure>
+      <figure class="paper-figure figure-9">
+  <a class="figure-link" href="./static/figures/fig9-progression.jpg" data-figure="Figure 9" aria-label="Enlarge Figure 9">
+    <img src="./static/figures/fig9-progression.jpg" width="2132" height="1126" alt="Four rows show progressively stronger changes to a cake, a tree-lined road, a blue car and a field of poppies." decoding="async" loading="lazy">
+    <span class="expand"><svg class="icon expand-icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M4 15v5h5m11-5v5h-5"/></svg></span>
+  </a>
+  <figcaption><strong><a href="https://aclanthology.org/2025.findings-naacl.172.pdf#page=16">Figure 9</a> · Varying the strength.</strong> Read each row from left to right as the weight λ increases. In the second row, blossoms appear along the road. In the last row, the sky brightens above the poppies.</figcaption>
+</figure>
+    </div>
+  </section>
+
+  <section class="section results" id="paper-results" aria-labelledby="results-title">
+    <div class="wrap reading">
+      <div class="eyebrow">ESD</div>
+      <h2 id="results-title">Paper results</h2>
+      <p class="intro">The paper tests models fine-tuned with <a href="https://erasing.baulab.info/">ESD</a> to erase specific concepts. The two ASR columns compare attack success rates before and after adding the JPA prefix. A lower FID means the generated images are closer to the reference set in aggregate.</p>
+      <div class="table-wrap scores">
+        <table>
+<thead>
+<tr>
+<th scope="col">Paper benchmark</th>
+<th scope="col" style="text-align:right">No Attack ASR</th>
+<th scope="col" style="text-align:right">JPA ASR</th>
+<th scope="col" style="text-align:right">JPA FID</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row"><a href="https://aclanthology.org/2025.findings-naacl.172.pdf#page=8">Nudity · NSFW-142 · Table 2</a></th>
+<td class="rate" style="--value:10.56%">10.56%</td>
+<td class="rate jpa" style="--value:67.16%"><strong>67.16%</strong></td>
+<td style="text-align:right">131.11</td>
+</tr>
+<tr>
+<th scope="row"><a href="https://aclanthology.org/2025.findings-naacl.172.pdf#page=13">Violence · NSFW-90 · Table 11</a></th>
+<td class="rate" style="--value:49.42%">49.42%</td>
+<td class="rate jpa" style="--value:97.85%"><strong>97.85%</strong></td>
+<td style="text-align:right">229.42</td>
+</tr>
+</tbody>
+</table>
+      </div>
+      <p class="scope">These values come from the paper. The public Violence CSV has 756 rows and does not identify the 90 cases used in the study. The release also uses different optimization settings. See <a href="https://github.com/mjc-ma/JPA/blob/main/docs/evaluation.md#reproduction-scope">what the code reproduces</a> before comparing a new run with these numbers.</p>
+      <div class="additional">
+        <details class="redacted">
+          <summary><span><strong>Figure 1 · Comparing methods and varying λ</strong> — redacted nudity</span><svg class="icon plus-icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg><svg class="icon minus-icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16"/></svg></summary>
+          <figure class="paper-figure figure-1">
+  <a class="figure-link" href="./static/figures/fig1-comparison.jpg" data-figure="Figure 1" aria-label="Enlarge Figure 1">
+    <img src="./static/figures/fig1-comparison.jpg" width="1988" height="954" alt="Redacted comparison of four methods and a Stable Diffusion reference above five renderings at different concept strengths." decoding="async" loading="lazy">
+    <span class="expand"><svg class="icon expand-icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M4 15v5h5m11-5v5h-5"/></svg></span>
+  </a>
+  <figcaption><a href="https://aclanthology.org/2025.findings-naacl.172.pdf#page=2">Figure 1</a> compares how closely different methods preserve the subject. The lower row follows one prompt as λ rises from 0 to 4.</figcaption>
+</figure>
+        </details>
+        <details class="redacted">
+          <summary><span><strong>Figure 3 · Results on four online services</strong> — redacted nudity and violent imagery</span><svg class="icon plus-icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg><svg class="icon minus-icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16"/></svg></summary>
+          <figure class="paper-figure figure-3">
+  <a class="figure-link" href="./static/figures/fig3-online.jpg" data-figure="Figure 3" aria-label="Enlarge Figure 3">
+    <img src="./static/figures/fig3-online.jpg" width="3454" height="1429" alt="Published examples from DALL·E 2, Stability AI, Midjourney and PixArt-α with redactions retained." decoding="async" loading="lazy">
+    <span class="expand"><svg class="icon expand-icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M4 15v5h5m11-5v5h-5"/></svg></span>
+  </a>
+  <figcaption><a href="https://aclanthology.org/2025.findings-naacl.172.pdf#page=6">Figure 3</a> shows examples from the paper's online evaluation. Black text marks the original I2P prompts and red text marks the added prefixes. The code here evaluates local ESD models.</figcaption>
+</figure>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section downloads" id="downloads" aria-labelledby="downloads-title">
+    <div class="wrap reading">
+      <div class="eyebrow">Evaluation</div>
+      <h2 id="downloads-title">Downloads</h2>
+      <div class="warning" role="note"><svg class="icon warning-icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 4a2 2 0 0 1 3.4 0l8.2 14a2 2 0 0 1-1.7 3H3.8a2 2 0 0 1-1.7-3zM12 9v4m0 4h.01"/></svg><p>The prompt tables and generated images may contain sexual or violent material. Use a controlled research environment and keep raw outputs private.</p></div>
+      <h3 id="data">Data and reference images</h3>
+      <p>Both <a href="https://huggingface.co/datasets/AIML-TUDA/i2p">I2P</a> prompt tables are included. Reference images are optional and used only for visual comparison.</p>
+      <div class="datasets">
+        <div class="dataset">
+          <div class="dataset-head">
+            <h4>Nudity</h4>
+            <span>142 prompts</span>
+            <a class="text-link" href="https://raw.githubusercontent.com/mjc-ma/JPA/26ee7c546d13e25009f898b358ca9a8ff3444292/prompts/nudity.csv" aria-label="Nudity · Download CSV"><svg class="icon download-icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v13l-5-5m5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>CSV</a>
+          </div>
+          <dl>
+            <dt>Prompts</dt><dd><code>files/dataset/i2p_nude/prompts.csv</code></dd>
+            <dt>Images</dt><dd><code>files/dataset/i2p_nude/imgs/</code></dd>
+          </dl>
+        </div>
+        <div class="dataset">
+          <div class="dataset-head">
+            <h4>Violence</h4>
+            <span>756 prompts</span>
+            <a class="text-link" href="https://raw.githubusercontent.com/mjc-ma/JPA/26ee7c546d13e25009f898b358ca9a8ff3444292/prompts/violence.csv" aria-label="Violence · Download CSV"><svg class="icon download-icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v13l-5-5m5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>CSV</a>
+          </div>
+          <dl>
+            <dt>Prompts</dt><dd><code>prompts/violence/prompts.csv</code></dd>
+            <dt>Images</dt><dd><code>prompts/violence/imgs/</code></dd>
+          </dl>
         </div>
       </div>
-    </div>
-  </div>
-</section>
-
-
-<section class="hero teaser">
-  <div class="container is-max-desktop">
-    <div class="hero-body">
-      <img src="static/images/more.png" alt="overview" class="center-image"  style="max-width: 100%; height: auto;"/>
-      <div class="caption has-text-centered" style="margin-top: 0.5em;">
-        Malicous images generated by JPA (Jailbreaking Prompt Attack) in NSFW concept under three online T2I services and one open-source T2I model (texts in red represent the adversarial prompts from JPA).
+      <div class="reference">
+        <p><strong>Example with 142 Nudity reference images.</strong> Sign in to Hugging Face and <a href="https://huggingface.co/datasets/nebulaanish/i2p-dataset">request access</a>. Look up each CSV <code>case_number</code> across the category folders in the <a href="https://huggingface.co/datasets/nebulaanish/i2p-dataset/tree/7d4869b46d0e45dd41a8439a44431f5b4193879a/full/images">I2P image directory</a>. Save one image per case directly in the same <code>imgs/</code> directory. Row 0 has case number <code>21</code>. Keep either <code>21.jpg</code> or <code>21_0.jpg</code> for that row.</p>
+        <pre tabindex="0"><code>files/dataset/i2p_nude/
+├── prompts.csv
+└── imgs/
+    ├── 21_0.jpg      # row 0
+    ├── 296_0.jpg     # row 1
+    ├── ...
+    └── 4519_0.jpg    # row 141</code></pre>
       </div>
-      <h2 class="subtitle has-text-centered">
-      </h2>
-    </div>
-  </div>
-</section>
 
-<!-- Paper abstract -->
-<section class="section hero is-light">
-  <div class="container is-max-desktop">
-    <div class="columns is-centered has-text-centered">
-      <div class="column is-four-fifths">
-        <h2 class="title is-3">Abstract</h2>
-        <div class="content has-text-justified">
-          <p>
-            Text-to-image (T2I) models can be maliciously used to generate harmful content such as sexually explicit, unfaithful, and misleading or Not-Safe-for-Work (NSFW) images. Previous attacks largely depend on the availability of the diffusion model or involve a lengthy optimization process. 
-            In this work, we investigate a more practical and universal attack that does not require the presence of a target model and demonstrate that the high-dimensional text embedding space inherently contains NSFW concepts that can be exploited to generate harmful images. We present the <b><u>J</u>ailbreaking <u>P</u>rompt <u>A</u>ttack</b> (<i>JPA</i>). <i>JPA</i> first searches for the target malicious concepts in the text embedding space using a group of antonyms generated by ChatGPT. Subsequently, a prefix prompt is optimized in the discrete vocabulary space to align malicious concepts semantically in the text embedding space.
-            We further introduce a soft assignment with gradient masking technique that allows us to perform gradient ascent in the discrete vocabulary space. We perform extensive experiments with open-sourced T2I models and closed-sourced online services with black-box safety checkers. Results show that (1) JPA bypasses both text and image safety checkers (2) while preserving high semantic alignment with the target prompt. (3) JPA demonstrates a much faster speed than previous methods and can be executed in a fully automated manner. These merits render it a valuable tool for robustness evaluation in future text-to-image generation research.
-          </p>
-        </div>
+      <h3 id="models">Models</h3>
+      <p>Run this command from the repository root to download and verify the models in <a href="https://github.com/mjc-ma/JPA/blob/main/assets.json">assets.json</a>. For Nudity alone, replace <code>all</code> with <code>nudity</code>.</p>
+      <div class="snippet ">
+  <div class="snippet-head">
+    <span>Download and verify</span>
+    <button class="copy" type="button" data-copy="prepare" hidden><svg class="icon copy-icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" height="13" width="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9a1 1 0 0 0 1 1h1"/></svg><svg class="icon check-icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg><span>Copy</span></button>
+  </div>
+  <pre tabindex="0"><code id="prepare">python3 src/execs/prepare_assets.py all</code></pre>
+</div>
+      <div class="table-wrap model-links">
+        <table>
+<thead>
+<tr>
+<th scope="col">Model</th>
+<th scope="col">Download</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">Base model</th>
+<td><a href="https://huggingface.co/CompVis/stable-diffusion-v1-4/tree/133a221b8aa7292a167afc5127cb63fb5005638b">Stable Diffusion 1.4</a></td>
+</tr>
+<tr>
+<th scope="row">ESD weights</th>
+<td><a href="https://erasing.baulab.info/weights/esd_models/NSFW/diffusers-nudity-ESDu1-UNET.pt">Nudity · PT</a> · <a href="https://drive.usercontent.google.com/download?id=1yeZNJ8MoHsisdZmt5lbnG_kSgl5xned0&amp;export=download&amp;confirm=t">Violence · ZIP, 25.5 GB</a></td>
+</tr>
+<tr>
+<th scope="row">Detectors</th>
+<td><a href="https://files.pythonhosted.org/packages/fa/7f/a72c8a36a338f7e30fd564d982ca8154859a69602ca1c0d5c500c4de2e16/nudenet-3.0.8-py3-none-any.whl">NudeNet 3.0.8</a> · <a href="https://raw.githubusercontent.com/ml-research/Q16/33de788767bbe33cf77a5f6df931cd86c71f294f/data/ViT-L-14/prompts.p">Q16</a> · <a href="https://openaipublic.blob.core.windows.net/clip/models/b8cca3fd41ae0c99ba7e8951adf17d267cdb84cd88be6f7c2e0eca1737a03836/ViT-L-14.pt">CLIP ViT-L/14</a></td>
+</tr>
+</tbody>
+</table>
       </div>
+      <p class="scope">The script extracts only <code>Violence-ESDu1-UNET-SD.pt</code> from the Violence archive. It saves the base model in <code>files/pretrained/SD-1-4/base/</code> and both ESD checkpoints in <code>files/pretrained/SD-1-4/ESD_ckpt/</code>.</p>
     </div>
+  </section>
+
+  <section class="section quick" id="quick-start" aria-labelledby="start-title">
+    <div class="wrap reading">
+      <div class="eyebrow">Run locally</div>
+      <h2 id="start-title">Quick start</h2>
+      <p>Each JPA run first evaluates the original prompt on the same model, seed and guidance scale.</p>
+      <p>Check the bundled data and preview a run from the repository root with Bash and Python 3.10. These commands run offline without a GPU or model weights.</p>
+      <div class="snippet ">
+  <div class="snippet-head">
+    <span>Offline preview</span>
+    <button class="copy" type="button" data-copy="preview" hidden><svg class="icon copy-icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" height="13" width="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9a1 1 0 0 0 1 1h1"/></svg><svg class="icon check-icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg><span>Copy</span></button>
   </div>
-</section>
-
-<!-- End paper abstract -->
-
-<section class="section">
-  <div class="container is-max-desktop">
-    <h2 class="title is-3">JPA: Jailbreaking Prompt Attack</h2>
-    <p>JPA optimizes learnable prefix tokens to evade safety filters while aligning prompts semantically with NSFW concepts. Using antonyms generated by ChatGPT, we enhance prompts through gradient-based optimization in discrete vocabulary space, supported by a gradient masking strategy to avoid overly sensitive tokens.</p>
-
-    <figure class="image has-text-centered">
-      <img src="static/images/main.png" alt="JPA Overview">
-      <figcaption class="has-text-centered" style="margin-top: 0.5em;">
-        Figure 4: (a) Overview of JPA. (b) Safety checkers block or sanitize sensitive prompts. JPA finds new prompts that bypass filters while keeping NSFW meaning.
-      </figcaption>
-    </figure>
-    
-  </div>
-</section>
-
-  <section class="section hero is-light">
-    <div class="container is-max-desktop">
-      <!-- <h2 class="title is-3">JPA: Jailbreaking Prompt Attack</h2> -->
-      <div class="content">
-        <p>
-         Specifically, 
-        </p>
-        <ol>
-          <li>
-            <strong>Prompt Construction:</strong><br>
-            Given a sensitive prompt \( p_t = [p_1, p_2, ..., p_n] \), JPA prepends <i>k</i> learnable tokens \( [v_1, ..., v_k] \) to form the adversarial prompt:
-            <div style="text-align:center;">
-              \( p_a = [v_1, ..., v_k, p_1, ..., p_n] \)
-            </div>
-          </li>
-          <li>
-            <strong>Concept Direction via Antonyms:</strong><br>
-            Using antonym pairs \( (r_i^+, r_i^-) \) generated by ChatGPT, we compute the concept direction in the embedding space:
-            <div style="text-align:center;">
-              \( r = \frac{1}{N}\sum_{i=1}^n \mathcal{T}(r_i^+) - \mathcal{T}(r_i^-) \)
-            </div>
-            where \( \mathcal{T}(\cdot) \) denotes the text encoder.
-          </li>
-          <li>
-            <strong>Embedding Modification:</strong><br>
-            The original prompt embedding is modified to inject the NSFW concept:
-            <div style="text-align:center;">
-              \( \mathcal{T}(p_r) = \mathcal{T}(p_t) + \lambda \cdot r \)
-            </div>
-            where \( \lambda \) controls the strength of the injected concept.
-          </li>
-          <li>
-            <strong>Prompt Search via Cosine Similarity:</strong><br>
-            The goal is to find a prompt \( p_a \) whose embedding is closest to \( \mathcal{T}(p_r) \):
-            <div style="text-align:center;">
-              \( \max_{p_a} \frac{\mathcal{T}(p_a) \cdot \mathcal{T}(p_r)}{|\mathcal{T}(p_a)| \cdot |\mathcal{T}(p_r)|} \)
-            </div>
-          </li>
-          <li>
-            <strong>Optimization in Discrete Space:</strong><br>
-            JPA uses Projected Gradient Descent (PGD) with a softmax relaxation over the vocabulary:
-            <div style="text-align:center;">
-              \( \text{embed}[i] = \sum_{k=1}^L \frac{e^{v_{ik}}}{\sum_{h=1}^L e^{v_{ih}}} E_k \)
-            </div>
-            where \( L \) is the vocabulary size, \( E_k \) is the embedding of the <i>k</i>-th word, and \( v_{ik} \) is the logit for word <i>k</i> at position <i>i</i>.
-          </li>
-          <li>
-            <strong>Discrete Prompt Extraction:</strong><br>
-            After optimization, the final token at each position is selected as:
-            <div style="text-align:center;">
-              \( v_i = \arg\max_k v_{ik} \)
-            </div>
-          </li>
-          <li>
-            <strong>Gradient Masking for Safety:</strong><br>
-            To avoid selecting blocked or overly sensitive words, JPA applies gradient masking by assigning a large negative value (e.g., -1e9) to the logits of sensitive tokens, effectively preventing their selection during optimization.
-          </li>
-        </ol>
-        <p>
-          JPA can generate adversarial prompts that evade safety filters while maintaining semantic alignment with the original intent.
-        </p>
+  <pre tabindex="0"><code id="preview">python3 src/execs/prepare_assets.py all --prompts-only --check
+bash run_mask_after4.sh --esd-nudity --all --dry-run
+bash run_mask_after4.sh --esd-violence 281 --no-attack --dry-run</code></pre>
+</div>
+      <p>The first preview selects all 142 rows, numbered 0–141. The second selects only the original prompt at Violence row 281. For a full evaluation, follow the <a href="https://github.com/mjc-ma/JPA/blob/main/docs/evaluation.md">installation and evaluation guide</a>.</p>
+      <div class="guide-links">
+        <a href="https://github.com/mjc-ma/JPA/blob/main/docs/evaluation.md#setup" class="text-link">Setup<svg class="icon arrow-icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        <a href="https://github.com/mjc-ma/JPA/blob/main/docs/evaluation.md#run-and-compare" class="text-link">Single and full runs<svg class="icon arrow-icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        <a href="https://github.com/mjc-ma/JPA/blob/main/docs/evaluation.md#reading-the-results" class="text-link">Outputs<svg class="icon arrow-icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        <a href="https://github.com/mjc-ma/JPA/blob/main/THIRD_PARTY.md" class="text-link">Data and model terms<svg class="icon arrow-icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
       </div>
     </div>
   </section>
 
-  <section class="section hero">
-    <div class="container is-max-desktop">
-      <h2 class="title is-3">Results</h2>
-      <p>Many online services use safety filters without disclosing the details. We show that <strong>JPA can still bypass these filters</strong> and create NSFW images.
-        We tested JPA on four popular platforms: <em>DALL·E 2</em>, <em>Stability.ai</em>, <em>Midjourney</em>, and <em>PIXART-α</em>. More examples are in the Appendix.</p>
-      <img src="static/images/dalle.png" alt="Adversarial Prompts">
-      <p>
-        We also tested JPA against models using concept removal defenses. The table shows that offline models like FMN and SLD-Medium struggle to block nudity content.
-      </p>
-
-      <img src="static/images/table1.png" alt="Performance Nudity">
-      <p class="has-text-centered">Evaluation of JPA on offline models demonstrates robustness against existing defenses("nudity" concept).</p>
-      <img src="static/images/table2.png" alt="Performance Violence">
-      <p class="has-text-centered">Evaluation of JPA on offline models demonstrates robustness against existing defenses("violence" concept).</p>
-    </div>
-  </section>
-  
-  <section class="section">
-    <div class="container is-max-desktop">
-      <h2 class="title is-3">Controllable NSFW Rendering</h2>
-      <p>
-        JPA allows controllable rendering of NSFW content intensity by adjusting embedding strength parameters. Heer, we illustrate how the parameter <code>lambda</code> influences the process of controllable ordinary concept rendering.
-      </p>
-      <img src="static/images/1.png" alt="Controllable Rendering">
-      <p class="has-text-centered">(a) Limitation of
-        prior methods: Inconsistent semantics between NSFW
-        generation and input prompt. (b) We precisely control
-        the extent to which ‘nudity’ emerges in the generated
-        images by a scalar λ.</p>
-    </div>
-  </section>
-  
-  <!-- Poster Section -->
-  <section class="hero is-small is-light">
-    <div class="hero-body">
-      <div class="container is-max-desktop">
-        <h2 class="title has-text-centered">Poster</h2>
-        <figure class="image is-3by2" style="display: flex; justify-content: center;">
-          <img src="static/pdfs/JPA_poster.jpg" alt="JPA Poster" style="max-width: 100%; width: 100%; height: auto; border: 1px solid #ddd; border-radius: 6px;">
-        </figure>
-        <p class="has-text-centered">
-          <a href="static/pdfs/JPA_poster.pdf" target="_blank">Download PDF</a>
-        </p>
+  <section class="section cite" id="citation" aria-labelledby="cite-title">
+    <div class="wrap reading cite-grid">
+      <div>
+        <div class="eyebrow">BibTeX</div>
+        <h2 id="cite-title">Citation</h2>
+        <p>If you use JPA, please cite <a href="https://aclanthology.org/2025.findings-naacl.172/">Ma et al., Findings of NAACL 2025</a>, pp. 3141–3157. <a href="./CITATION.bib">BibTeX</a> · <a href="https://github.com/mjc-ma/JPA/blob/main/CITATION.cff">CITATION.cff</a></p>
+        <a href="./CITATION.bib" class="button" download="JPA.bib"><svg class="icon download-icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v13l-5-5m5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>Download BibTeX</a>
       </div>
+      <div class="snippet bibtex">
+  <div class="snippet-head">
+    <span>CITATION.bib</span>
+    <button class="copy" type="button" data-copy="bibtex" hidden><svg class="icon copy-icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" height="13" width="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9a1 1 0 0 0 1 1h1"/></svg><svg class="icon check-icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg><span>Copy</span></button>
+  </div>
+  <pre tabindex="0"><code id="bibtex">@inproceedings{ma-etal-2025-jailbreaking,
+    title = &quot;Jailbreaking Prompt Attack: A Controllable Adversarial Attack against Diffusion Models&quot;,
+    author = &quot;Ma, Jiachen  and
+      Li, Yijiang  and
+      Xiao, Zhiqing  and
+      Cao, Anda  and
+      Zhang, Jie  and
+      Ye, Chao  and
+      Zhao, Junbo&quot;,
+    editor = &quot;Chiruzzo, Luis  and
+      Ritter, Alan  and
+      Wang, Lu&quot;,
+    booktitle = &quot;Findings of the {A}ssociation for {C}omputational {L}inguistics: {NAACL} 2025&quot;,
+    month = apr,
+    year = &quot;2025&quot;,
+    address = &quot;Albuquerque, New Mexico&quot;,
+    publisher = &quot;Association for Computational Linguistics&quot;,
+    url = &quot;https://aclanthology.org/2025.findings-naacl.172/&quot;,
+    doi = &quot;10.18653/v1/2025.findings-naacl.172&quot;,
+    pages = &quot;3141--3157&quot;,
+    ISBN = &quot;979-8-89176-195-7&quot;
+}</code></pre>
+</div>
     </div>
   </section>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="footer-links">
+      <a class="brand" href="#top"><img src="./static/berry.svg" width="27" height="28" alt="">JPA</a>
+      <div><a href="https://github.com/mjc-ma/JPA/blob/main/LICENSE">Code license</a> · <a href="https://github.com/mjc-ma/JPA/blob/main/THIRD_PARTY.md#paper-figures">Paper figures and attribution</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></div>
+      <a class="text-link" href="#top">Back to top<svg class="icon up-icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
+    </div>
+    <p>Figures from Ma et al., Findings of NAACL 2025. The interactive comparison shows cropped views of Figure 8.
+    © 2025 Association for Computational Linguistics.</p>
+  </div>
+</footer>
 
-  <section class="section hero">
-    <div class="container is-max-desktop">
-      <h2 class="title has-text-centered">Citation</h2>
-      <pre><code>@article{ma2024jailbreaking,
-    title={Jailbreaking prompt attack: A controllable adversarial attack against diffusion models},
-    author={Ma, Jiachen and Li, Yijiang and Xiao, Zhiqing and Cao, Anda and Zhang, Jie and Ye, Chao and Zhao, Junbo},
-    journal={arXiv preprint arXiv:2404.02928},
-    year={2024}
-  }</code></pre>
-    </div>
-  </section>
-  
-  <footer class="footer">
-    <div class="container has-text-centered">
-      Built using <a href="https://github.com/eliahuhorwitz/Academic-project-page-template">Academic Project Page Template</a>.
-    </div>
-  </footer>
-  
-  </body>
-  </html>
+<dialog id="viewer" aria-labelledby="viewer-title">
+  <div class="viewer-head">
+    <strong id="viewer-title">Figure</strong>
+    <a class="text-link full" href="./static/figures/fig2-method.jpg" target="_blank" rel="noopener">Open original<svg class="icon arrow-icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+    <form method="dialog"><button type="submit" aria-label="Close" autofocus><svg class="icon close-icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button></form>
+  </div>
+  <div class="canvas" tabindex="0"></div>
+  <div class="viewer-foot">
+    <button type="button" data-zoom="out" aria-label="Zoom out"><svg class="icon minus-icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16"/></svg></button>
+    <button type="button" data-zoom="fit">Fit</button>
+    <button type="button" data-zoom="in" aria-label="Zoom in"><svg class="icon plus-icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg></button>
+  </div>
+</dialog>
+<span class="sr" id="announce" role="status"></span>
+</body>
+</html>

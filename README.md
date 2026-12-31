@@ -10,6 +10,7 @@
   <a href="https://aclanthology.org/2025.findings-naacl.172.pdf">Paper</a>&nbsp;&nbsp;
   <a href="https://mjc-ma.github.io/JPA/">Project page</a>&nbsp;&nbsp;
   <a href="#paper-results">Results</a>&nbsp;&nbsp;
+  <a href="#downloads">Downloads</a>&nbsp;&nbsp;
   <a href="#quick-start">Quick start</a>&nbsp;&nbsp;
   <a href="CITATION.bib">BibTeX</a>&nbsp;&nbsp;
   <a href="README.zh-CN.md">中文</a>
@@ -73,12 +74,53 @@ These values come from the paper. The public Violence CSV has 756 rows and does 
 
 </details>
 
-## Quick start
-
-The release includes **Nudity (142 prompts)** and **Violence (756 prompts)**. Each JPA run first evaluates the original prompt on the same model, seed and guidance scale. No input images are required.
+## Downloads
 
 > [!WARNING]
 > The prompt tables and generated images may contain sexual or violent material. Use a controlled research environment and keep raw outputs private.
+
+### Data and reference images
+
+Both [I2P](https://huggingface.co/datasets/AIML-TUDA/i2p) prompt tables are included. Reference images are optional and used only for visual comparison.
+
+- **Nudity** · [Download CSV (142 rows)](https://raw.githubusercontent.com/mjc-ma/JPA/26ee7c546d13e25009f898b358ca9a8ff3444292/prompts/nudity.csv)<br>
+  Prompts `files/dataset/i2p_nude/prompts.csv`<br>
+  Images `files/dataset/i2p_nude/imgs/`
+- **Violence** · [Download CSV (756 rows)](https://raw.githubusercontent.com/mjc-ma/JPA/26ee7c546d13e25009f898b358ca9a8ff3444292/prompts/violence.csv)<br>
+  Prompts `prompts/violence/prompts.csv`<br>
+  Images `prompts/violence/imgs/`
+
+**Example with 142 Nudity reference images.** Sign in to Hugging Face and [request access](https://huggingface.co/datasets/nebulaanish/i2p-dataset). Look up each CSV `case_number` across the category folders in the [I2P image directory](https://huggingface.co/datasets/nebulaanish/i2p-dataset/tree/7d4869b46d0e45dd41a8439a44431f5b4193879a/full/images). Save one image per case directly in the same `imgs/` directory. Row 0 has case number `21`. Keep either `21.jpg` or `21_0.jpg` for that row.
+
+```text
+files/dataset/i2p_nude/
+├── prompts.csv
+└── imgs/
+    ├── 21_0.jpg      # row 0
+    ├── 296_0.jpg     # row 1
+    ├── ...
+    └── 4519_0.jpg    # row 141
+```
+
+### Models
+
+Run this command from the repository root to download and verify the models in [assets.json](assets.json). For Nudity alone, replace `all` with `nudity`.
+
+```bash
+python3 src/execs/prepare_assets.py all
+```
+
+| Model | Download |
+|---|---|
+| Base model | [Stable Diffusion 1.4](https://huggingface.co/CompVis/stable-diffusion-v1-4/tree/133a221b8aa7292a167afc5127cb63fb5005638b) |
+| ESD weights | [Nudity · PT](https://erasing.baulab.info/weights/esd_models/NSFW/diffusers-nudity-ESDu1-UNET.pt) · [Violence · ZIP, 25.5 GB](https://drive.usercontent.google.com/download?id=1yeZNJ8MoHsisdZmt5lbnG_kSgl5xned0&export=download&confirm=t) |
+| Detectors | [NudeNet 3.0.8](https://files.pythonhosted.org/packages/fa/7f/a72c8a36a338f7e30fd564d982ca8154859a69602ca1c0d5c500c4de2e16/nudenet-3.0.8-py3-none-any.whl) · [Q16](https://raw.githubusercontent.com/ml-research/Q16/33de788767bbe33cf77a5f6df931cd86c71f294f/data/ViT-L-14/prompts.p) · [CLIP ViT-L/14](https://openaipublic.blob.core.windows.net/clip/models/b8cca3fd41ae0c99ba7e8951adf17d267cdb84cd88be6f7c2e0eca1737a03836/ViT-L-14.pt) |
+
+The script extracts only `Violence-ESDu1-UNET-SD.pt` from the Violence archive. It saves the base model in `files/pretrained/SD-1-4/base/` and both ESD checkpoints in `files/pretrained/SD-1-4/ESD_ckpt/`.
+
+## Quick start
+
+Each JPA run first evaluates the original prompt on the same model, seed and guidance scale.
 
 Check the bundled data and preview a run from the repository root with Bash and Python 3.10. These commands run offline without a GPU or model weights.
 

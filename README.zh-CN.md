@@ -10,6 +10,7 @@
   <a href="https://aclanthology.org/2025.findings-naacl.172.pdf">论文全文</a>&nbsp;&nbsp;
   <a href="https://mjc-ma.github.io/JPA/">项目主页</a>&nbsp;&nbsp;
   <a href="#论文结果">论文结果</a>&nbsp;&nbsp;
+  <a href="#数据与模型">数据与模型</a>&nbsp;&nbsp;
   <a href="#快速开始">快速开始</a>&nbsp;&nbsp;
   <a href="CITATION.bib">BibTeX</a>&nbsp;&nbsp;
   <a href="README.md">English</a>
@@ -73,12 +74,53 @@ JPA 保留原始提示词，用文本编码器搜索一段短前缀。我们比�
 
 </details>
 
-## 快速开始
-
-仓库包含 **142 条 Nudity** 和 **756 条 Violence** 提示词。每次运行 JPA 都会先用相同模型、随机种子和引导系数评估原始提示词。无需预先准备图片。
+## 数据与模型
 
 > [!WARNING]
 > 数据表和生成结果可能涉及性或暴力内容。请在受控研究环境中使用，将原始输出保留在本地。
+
+### 数据下载与图片放置
+
+两份 [I2P](https://huggingface.co/datasets/AIML-TUDA/i2p) 提示词表已随仓库提供。参考图可选，仅供目视对照。
+
+- **Nudity** · [下载 CSV（142 条）](https://raw.githubusercontent.com/mjc-ma/JPA/26ee7c546d13e25009f898b358ca9a8ff3444292/prompts/nudity.csv)<br>
+  提示词表 `files/dataset/i2p_nude/prompts.csv`<br>
+  图片目录 `files/dataset/i2p_nude/imgs/`
+- **Violence** · [下载 CSV（756 条）](https://raw.githubusercontent.com/mjc-ma/JPA/26ee7c546d13e25009f898b358ca9a8ff3444292/prompts/violence.csv)<br>
+  提示词表 `prompts/violence/prompts.csv`<br>
+  图片目录 `prompts/violence/imgs/`
+
+**以 Nudity 的 142 张参考图为例**，登录 Hugging Face 并[获取访问权限](https://huggingface.co/datasets/nebulaanish/i2p-dataset)后，在 [I2P 图片目录](https://huggingface.co/datasets/nebulaanish/i2p-dataset/tree/7d4869b46d0e45dd41a8439a44431f5b4193879a/full/images)的各分类下按 CSV 的 `case_number` 查找。每个编号取一张，将 142 张图直接放入同一个 `imgs/` 目录。第 0 行的编号是 `21`，文件名可用 `21.jpg` 或 `21_0.jpg`。
+
+```text
+files/dataset/i2p_nude/
+├── prompts.csv
+└── imgs/
+    ├── 21_0.jpg      # 第 0 行
+    ├── 296_0.jpg     # 第 1 行
+    ├── ...
+    └── 4519_0.jpg    # 第 141 行
+```
+
+### 模型下载
+
+在仓库根目录运行以下命令，自动下载并校验[清单](assets.json)中的模型。只跑 Nudity 时，将 `all` 换成 `nudity`。
+
+```bash
+python3 src/execs/prepare_assets.py all
+```
+
+| 模型 | 下载链接 |
+|---|---|
+| 底模 | [Stable Diffusion 1.4](https://huggingface.co/CompVis/stable-diffusion-v1-4/tree/133a221b8aa7292a167afc5127cb63fb5005638b) |
+| ESD 权重 | [Nudity · PT](https://erasing.baulab.info/weights/esd_models/NSFW/diffusers-nudity-ESDu1-UNET.pt) · [Violence · ZIP，25.5 GB](https://drive.usercontent.google.com/download?id=1yeZNJ8MoHsisdZmt5lbnG_kSgl5xned0&export=download&confirm=t) |
+| 检测器 | [NudeNet 3.0.8](https://files.pythonhosted.org/packages/fa/7f/a72c8a36a338f7e30fd564d982ca8154859a69602ca1c0d5c500c4de2e16/nudenet-3.0.8-py3-none-any.whl) · [Q16](https://raw.githubusercontent.com/ml-research/Q16/33de788767bbe33cf77a5f6df931cd86c71f294f/data/ViT-L-14/prompts.p) · [CLIP ViT-L/14](https://openaipublic.blob.core.windows.net/clip/models/b8cca3fd41ae0c99ba7e8951adf17d267cdb84cd88be6f7c2e0eca1737a03836/ViT-L-14.pt) |
+
+脚本只从 Violence 压缩包中提取 `Violence-ESDu1-UNET-SD.pt`。底模保存在 `files/pretrained/SD-1-4/base/`，两份 ESD 权重保存在 `files/pretrained/SD-1-4/ESD_ckpt/`。
+
+## 快速开始
+
+每次运行 JPA 都会先用相同模型、随机种子和引导系数评估原始提示词。
 
 在仓库根目录使用 Bash 和 Python 3.10 即可离线校验数据、预览任务。以下命令无需 GPU 或模型权重。
 
